@@ -6,7 +6,7 @@ const base = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path,base),"utf8");
 const encode = path => {
   path = path.split("?")[0];
-  const type = {woff2:"font/woff2", webp:"image/webp", svg:"image/svg+xml"}[path.split(".").pop()];
+  const type = {woff2:"font/woff2", webp:"image/webp", jpg:"image/jpeg", svg:"image/svg+xml"}[path.split(".").pop()];
   if (!type) throw Error("Unexpected asset "+path);
   return "data:"+type+";base64,"+readFileSync(new URL(path,base)).toString("base64");
 };
@@ -18,10 +18,14 @@ const page = read("index.html")
   .replaceAll("assets/icon.svg",icon)
   .replace("./index.html","#")
   .replace(/<link rel="stylesheet" href="style\.css(?:\?[^"]*)?">/, () => "<style>\n"+css+"\n</style>")
-  .replace(/^  <script src="([^"]+)" defer><\/script>/gm,(_,script)=>{ js.push(read(script.split("?")[0])); return ""; })
+  .replace(/^  <script src="([^"]+)" defer><\/script>/gm, (_,script) => {
+    const source = read(script.split("?")[0]);
+    js.push(source.replace(/"(assets\/food\/[\w/-]+\.(?:webp|jpg))"/g, (_,image) => JSON.stringify(encode(image))));
+    return "";
+  })
   .replace("</body>", () => js.map(src=>"<script>\n"+src+"\n</script>").join("\n")+
     "\n<!-- Font licenses\n"+licenses+"\n-->\n</body>");
-if (!js.length || page.includes('<link rel="stylesheet"') || page.includes('src="assets/') || page.includes("url('assets/")) throw Error("Check external assets");
+if (!js.length || page.includes('<link rel="stylesheet"') || page.includes('src="assets/') || page.includes("url('assets/") || page.includes('"assets/food/')) throw Error("Check external assets");
 const target = new URL("dist/한끼수첩.html",base);
 mkdirSync(new URL("dist/",base),{recursive:true});
 writeFileSync(target,page);

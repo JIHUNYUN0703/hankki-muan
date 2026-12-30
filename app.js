@@ -6,7 +6,7 @@ const modal = $("#dialog");
 const storageKey = "hankki-muan-v1";
 const pickFilter = "강추";
 const filters = [pickFilter, ...MENU];
-const defaultPhotos = {"부대찌개":"b1", "돈까스":"a0", "중식":"e1", "간짜장":"a1", "라멘":"a2", "쫄면":"a3", "냉면":"b0"};
+const defaultPhotos = {"부대찌개":"b1", "한식":"g0", "갈비탕":"h0", "육개장":"k2", "돈까스":"a0", "김밥":"i0", "닭꼬치":"j0", "중식":"e1", "간짜장":"a1", "라멘":"a2", "쫄면":"a3", "냉면":"b0", "칼국수":"k0", "콩국수":"k1"};
 const defaults = {title:$("#book-name").textContent, intro:$("#intro").textContent, personal:false};
 const state = { menu: "", area: "", saved: false, open: false, query: "", personal: false };
 const initial = () => ({version:1, added:[], favorites:[], hidden:[], notes:{}, photos:{}, profile:{...defaults}});
@@ -19,7 +19,7 @@ const isCustom = place => place.id.startsWith("my-");
 const city = p => p.area === "목포" ? "목포시" : "무안군";
 const mapArea = p => p.area === "목포" ? city(p) : city(p)+" "+p.area;
 const addressOf = p => isCustom(p) || !p.address ? p.address : city(p)+" "+p.address;
-const locationLabel = p => [p.area, p.neighborhood, p.pickup && "픽업", p.candidate && "후보"].filter(Boolean).join(" · ");
+const locationLabel = p => [p.area === "삼향읍" ? "무안 · 삼향읍" : p.area, p.neighborhood, p.pickup && "픽업"].filter(Boolean).join(" · ");
 const allPlaces = () => [...book.added, ...PLACES];
 const getPlace = id => allPlaces().find(p => p.id === id);
 const makeId = () => "my-"+(crypto.randomUUID?.() || Array.from(crypto.getRandomValues(new Uint32Array(4)),n => n.toString(36)).join("-"));
@@ -27,8 +27,7 @@ const makeId = () => "my-"+(crypto.randomUUID?.() || Array.from(crypto.getRandom
 let transient = false;
 let noticeTimer;
 let previousDraw = "";
-let book = readBook();
-state.personal = book.profile.personal;
+let book = initial();
 const mine = p => isCustom(p) || book.favorites.includes(p.id) || book.notes[p.id] || book.photos[p.id];
 
 function notice(message) {
@@ -40,7 +39,7 @@ function notice(message) {
   noticeTimer = setTimeout(() => { bar.hidden = true; }, 2800);
 }
 
-// Rebuild imported objects field by field. Only known categories and embedded JPEG/WebP images are accepted.
+// Rebuild imported objects field by field. Only known categories and embedded raster photos are accepted.
 function validatedBook(value) {
   const valid = condition => { if (!condition) throw new Error("수첩 파일의 형식이 맞지 않아요."); };
   const field = (v, max) => {
@@ -48,7 +47,7 @@ function validatedBook(value) {
     return v.trim();
   };
   valid(value?.version === 1 && Array.isArray(value.added) && value.added.length <= 1000);
-  const ids = new Set(PLACES.map(p => p.id));
+  const ids = new Set([...ARCHIVED_IDS, ...PLACES.map(p => p.id)]);
   const out = initial();
   if (value.profile) {
     out.profile.title = field(value.profile.title,8) || defaults.title;
@@ -75,7 +74,9 @@ function validatedBook(value) {
       valid(ids.has(id));
       if (key === "notes") out.notes[id] = field(v,140);
       else {
-        valid(typeof v === "string" && v.length < 290000 && /^data:image\/(?:jpeg|webp);base64,[a-zA-Z0-9+/]+={0,2}$/.test(v));
+        if (v instanceof Blob) valid(photoTypes.includes(v.type) && v.size <= photoLimit);
+        else valid(typeof v === "string" && v.length <= 4*Math.ceil(photoLimit/3)+32 &&
+          /^data:image\/(?:jpeg|png|webp);base64,[a-zA-Z0-9+/]+={0,2}$/.test(v));
         out.photos[id] = v;
       }
     }
@@ -83,31 +84,103 @@ function validatedBook(value) {
   return out;
 }
 
-function readBook() {
+// Only an original photo requires IndexedDB. Existing localStorage notebooks stay readable.
+const photoLimit = 20000000;
+const photoTypes = ["image/jpeg","image/png","image/webp"];
+const databaseMarker = "hankki-indexed-v1";
+const databaseName = storageKey+(location.protocol === "file:" ? ":"+location.pathname : "");
+const photoURLs = new Map();
+let saving = false;
+
+function photoURL(id) {
+  const photo = book.photos[id];
+  if (!(photo instanceof Blob)) return photo;
+  if (!photoURLs.has(id)) photoURLs.set(id,URL.createObjectURL(photo));
+  return photoURLs.get(id);
+}
+
+function useBook(next) {
+  for (const url of photoURLs.values()) URL.revokeObjectURL(url);
+  photoURLs.clear();
+  book = next;
+}
+
+// Commit photos and notes together so a failed write leaves the previous notebook intact.
+function databaseBook(value) {
+  return new Promise((resolve,reject) => {
+    const open = indexedDB.open(databaseName,1);
+    open.onupgradeneeded = () => open.result.createObjectStore("books");
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      try {
+        const tx = db.transaction("books",value ? "readwrite" : "readonly");
+        const store = tx.objectStore("books");
+        const request = value ? store.put(value,"current") : store.get("current");
+        tx.oncomplete = () => resolve(request.result);
+        tx.onabort = () => reject(tx.error);
+      } catch (error) { reject(error); }
+      finally { db.close(); }
+    };
+  });
+}
+
+async function readBook() {
   try {
     const data = localStorage.getItem(storageKey);
+    if (data === databaseMarker) return validatedBook(await databaseBook());
     return data ? validatedBook(JSON.parse(data)) : initial();
   } catch {
     transient = true;
-    return initial();
+    return book;
   }
 }
 
-function updateBook(change) {
+async function photoData(value) {
+  if (!(value instanceof Blob)) return value;
+  return new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(value);
+  });
+}
+
+async function portableBook(value) {
+  const photos = {};
+  for (const [id,photo] of Object.entries(value.photos)) photos[id] = await photoData(photo);
+  return {...value, photos};
+}
+
+async function storeBook(next) {
+  const migrated = localStorage.getItem(storageKey) === databaseMarker;
+  if (migrated || Object.keys(next.photos).length) {
+    if (migrated || typeof indexedDB !== "undefined") {
+      await databaseBook(next);
+      if (!migrated) localStorage.setItem(storageKey,databaseMarker);
+      return;
+    }
+    next = await portableBook(next);
+  }
+  localStorage.setItem(storageKey,JSON.stringify(next));
+}
+
+async function updateBook(change) {
+  if (saving) return false;
   const next = structuredClone(book);
   change(next);
   if (!transient) {
+    saving = true;
     try {
-      localStorage.setItem(storageKey, JSON.stringify(next));
+      await storeBook(next);
     } catch (error) {
-      if (error.name === "QuotaExceededError") {
-        notice("저장 공간이 부족해요. 사진을 줄이거나 백업 후 정리해 주세요.");
-        return false;
-      }
-      transient = true;
+      notice(error?.name === "QuotaExceededError" ? "저장 공간이 부족해요. 백업 후 공간을 확보해 주세요." : "브라우저에 저장하지 못했어요. 저장소 설정을 확인해 주세요.");
+      return false;
+    } finally {
+      saving = false;
     }
   }
-  book = next;
+  useBook(next);
   render();
   return true;
 }
@@ -124,7 +197,7 @@ function inHours(place, now) {
 }
 
 function searchWords(text) {
-  return text.replace(/유니\s*간?\s*짜장면?/g,"유니짜장").split(/[\s·,]+/).map(normalize).filter(Boolean).flatMap(word => {
+  return text.replace(/유니\s*간?\s*짜장면?/g,"유니짜장").replace(/간짜장면/g,"간짜장").split(/[\s·,]+/).map(normalize).filter(Boolean).flatMap(word => {
     const term = word.replace(/중국집|중화요리|중식당/g, "중식");
     const area = ["목포시","목포","남악","무안군","무안"].find(a => term.startsWith(a) && filters.includes(term.slice(a.length)));
     return area ? [area,term.slice(area.length)] : [term];
@@ -132,16 +205,19 @@ function searchWords(text) {
 }
 
 // A side dish in a price list doesn't make the restaurant a specialist.
+const parentMenu = {"간짜장":"중식", "갈비탕":"한식", "육개장":"한식"};
 function categories(place) {
   const kinds = place.specialties ?? [place.items[0][0]];
-  return kinds.includes("간짜장") && !kinds.includes("중식") ? ["중식", ...kinds] : kinds;
+  const parents = kinds.map(kind => parentMenu[kind]).filter(Boolean);
+  return [...new Set([...parents, ...kinds])];
 }
 
 function matchingItems(place, words) {
   const picksOnly = state.menu === pickFilter || words.includes(pickFilter);
+  const menus = [state.menu, ...words].filter(word => MENU.includes(word));
   return place.items.filter(([kind,,,flags]) => {
     if (picksOnly && !flags?.pick) return false;
-    return !state.menu || state.menu === pickFilter || kind === state.menu || (state.menu === "중식" && kind === "간짜장");
+    return menus.every(menu => menu === kind || menu === parentMenu[kind]);
   });
 }
 
@@ -177,11 +253,104 @@ function featuredItem(place) {
   return items.reduce((best,item) => score(item) > score(best) ? item : best);
 }
 
+function coverIndex(place) {
+  const dish = featuredItem(place)[1];
+  return place.galleryByDish?.[dish] ?? 0;
+}
+
+function photoCount(place) {
+  return icon("camera")+"직접 촬영 · "+place.gallery.length+"장";
+}
+
+function visitStory(place) {
+  if (!place.story) return "";
+  const previews = place.highlights.map(index => {
+    const [src,caption] = place.gallery[index];
+    return `<button type="button" data-gallery="${index}" aria-label="${escapeText(caption)} 크게 보기"><img loading="lazy" alt="" src="${src}"></button>`;
+  }).join("");
+  return `<section class="visit"><h3>제가 자주 가는 이유</h3><p>${escapeText(place.story)}</p>
+    <div class="visit-photos">${previews}</div>
+    <button type="button" class="visit-all" data-gallery="0">직접 찍은 사진 ${place.gallery.length}장 모두 보기 ${icon("down")}</button>
+  </section>`;
+}
+
+// A second dialog lets Escape return to the same spot in the restaurant details.
+const gallery = $("#gallery");
+function openGallery(place, index) {
+  const personal = index === "mine";
+  const photos = personal ? [[photoURL(place.id), place.name+"에서 남긴 내 사진"]] : place.gallery;
+  index = personal ? 0 : Number(index);
+  const image = $("#gallery-image");
+  const stage = gallery.querySelector(".gallery-stage");
+  const viewport = gallery.querySelector(".gallery-scroll");
+  const zoom = $("#gallery-zoom");
+  $("#gallery-heading").textContent = place.name+(personal ? " · 내 사진" : " · 직접 촬영");
+  function setZoom(active, event) {
+    const ratio = Math.min(viewport.clientWidth / image.naturalWidth, viewport.clientHeight / image.naturalHeight);
+    const x = event ? (event.offsetX - viewport.clientWidth/2) / ratio : 0;
+    const y = event ? (event.offsetY - viewport.clientHeight/2) / ratio : 0;
+    viewport.classList.toggle("zoomed",active);
+    zoom.setAttribute("aria-pressed",active);
+    zoom.textContent = active ? "한눈에 보기" : "원본 크기";
+    viewport.scrollLeft = active ? (image.width - viewport.clientWidth)/2 + x : 0;
+    viewport.scrollTop = active ? (image.height - viewport.clientHeight)/2 + y : 0;
+  }
+  for (const arrow of gallery.querySelectorAll("[data-step]")) arrow.hidden = photos.length < 2;
+  function show(step) {
+    index = (index + step + photos.length) % photos.length;
+    const [src,caption] = photos[index];
+    image.src = src;
+    image.alt = caption;
+    setZoom(false);
+    $("#gallery-caption").textContent = caption;
+    $("#gallery-count").textContent = (index+1)+" / "+photos.length;
+  }
+  gallery.onclick = event => {
+    const button = event.target.closest("button");
+    if (button === zoom || event.target === image) {
+      if (image.naturalWidth) setZoom(!viewport.classList.contains("zoomed"), event.target === image ? event : null);
+      return;
+    }
+    if (button?.dataset.step) show(Number(button.dataset.step));
+    if (button?.classList.contains("gallery-close") || event.target === gallery) gallery.close();
+  };
+  gallery.onkeydown = event => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      show(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  };
+  const controller = new AbortController();
+  const options = {signal:controller.signal, passive:true};
+  gallery.addEventListener("close", () => {
+    controller.abort();
+    gallery.onclick = gallery.onkeydown = null;
+    image.removeAttribute("src");
+  }, {once:true});
+  let start;
+  stage.addEventListener("touchstart", event => {
+    start = event.touches.length === 1 && !viewport.classList.contains("zoomed") ? event.touches[0] : null;
+  }, options);
+  stage.addEventListener("touchend", event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(45,Math.abs(dy))) show(dx < 0 ? 1 : -1);
+  }, options);
+  show(0);
+  gallery.showModal();
+}
+
 function picture(place) {
-  const custom = book.photos[place.id];
+  const custom = photoURL(place.id);
+  if (custom) return '<img class="picture own" alt="" src="'+custom+'">';
+  if (place.gallery) {
+    const [src,caption] = place.gallery[coverIndex(place)];
+    return `<img class="picture visit-photo" alt="${escapeText(caption)}" src="${src}">`;
+  }
   const [kind,dish] = featuredItem(place);
   const photo = place.photosByDish?.[dish] || place.photosByKind?.[kind] || place.photo;
-  if (custom) return '<img class="picture own" alt="" src="'+custom+'">';
   return '<span class="picture sheet-'+photo[0]+' q'+photo[1]+'" aria-hidden="true"></span>';
 }
 
@@ -208,6 +377,7 @@ function card(place) {
   return `<li class="card">
     <div class="photo">${picture(place)}
       <span class="place-label">${icon("pin")}${locationLabel(place)}</span>
+      ${place.gallery && !book.photos[place.id] ? '<span class="photo-credit">'+photoCount(place)+'</span>' : ""}
       ${isCustom(place) || book.photos[place.id] ? '<span class="personal">'+(book.photos[place.id] ? "내 사진" : "직접 추가")+'</span>' : ""}
     </div>
     <div class="card-copy">
@@ -225,12 +395,14 @@ function resetFilters(keepList = false) {
   $("#query").value = "";
 }
 
-// Share only public category and district choices. Free text and personal data stay local.
+// Share public restaurants, categories and districts. Free text and personal data stay local.
 function readListLink() {
   const params = new URLSearchParams(location.search);
   if (filters.includes(params.get("menu"))) state.menu = params.get("menu");
   if (DISTRICTS.includes(params.get("area"))) state.area = params.get("area");
-  if (state.area || state.menu) state.personal = false;
+  const shared = PLACES.find(p => p.id === params.get("place") && !book.hidden.includes(p.id));
+  if (state.area || state.menu || shared) state.personal = false;
+  return shared;
 }
 
 function syncListLink() {
@@ -240,8 +412,23 @@ function syncListLink() {
     if (state[key]) url.searchParams.set(key, state[key]);
     else url.searchParams.delete(key);
   }
+  const id = modal.open && modal.querySelector(".detail-wrap")?.dataset.id;
+  if (PLACES.some(p => p.id === id)) url.searchParams.set("place",id);
+  else url.searchParams.delete("place");
   if (!state.area && !state.menu && url.hash === "#restaurants") url.hash = "";
   if (url.href !== location.href) history.replaceState(history.state, "", url);
+}
+
+function renderMenus(places) {
+  const available = new Set(places.flatMap(categories));
+  if (places.some(p => p.items.some(item => item[3]?.pick))) available.add(pickFilter);
+  const menus = ["", ...filters.filter(menu => available.has(menu))];
+  if (!menus.includes(state.menu)) state.menu = "";
+  const bar = $("#categories");
+  if (bar.dataset.menus === menus.join("|")) return;
+  bar.dataset.menus = menus.join("|");
+  bar.innerHTML = menus.map(menu =>
+    `<button type="button" class="chip" data-menu="${menu}">${menu === pickFilter ? icon("star") : menu ? foodIcon(menu) : icon("grid")}${menu || "전체"}</button>`).join("");
 }
 
 function render() {
@@ -251,7 +438,10 @@ function render() {
   $("#home").setAttribute("aria-label",title+" 홈");
   document.title = title+" — 남악·무안·목포 맛집";
   $("#intro").textContent = intro;
-  const regions = DISTRICTS.filter(area => allPlaces().some(place => place.area === area && !book.hidden.includes(place.id)));
+  const visible = allPlaces().filter(place => !book.hidden.includes(place.id));
+  renderMenus(visible);
+  $("#cover-pick").hidden = !visible.some(place => categories(place).includes("부대찌개"));
+  const regions = DISTRICTS.filter(area => visible.some(place => place.area === area));
   if (!regions.includes(state.area)) state.area = "";
   syncListLink();
   if ($("#area").dataset.areas !== regions.join("|")) {
@@ -260,13 +450,13 @@ function render() {
   }
   const list = results();
   const selected = state.menu || state.area || state.open || state.query;
-  $("#saved-count").textContent = book.favorites.filter(id => !book.hidden.includes(id)).length;
+  $("#saved-count").textContent = visible.filter(place => book.favorites.includes(place.id)).length;
   $("#saved").setAttribute("aria-pressed",state.saved);
   $("#open-now").setAttribute("aria-checked",state.open);
   $("#area").value = state.area;
   $("#area").parentNode.classList.toggle("active",Boolean(state.area));
   $("#clear").hidden = !$("#query").value;
-  const heading = state.menu === pickFilter ? "강추 메뉴" : "맛집 둘러보기";
+  const heading = state.menu === pickFilter ? "강추 메뉴" : "추천 맛집";
   $("#list-title").textContent = state.saved ? "찜한 곳" : (state.query ? "검색 결과" : (state.personal ? "내가 고른 곳" : heading));
   $("#result-count").textContent = list.length;
   for (const button of document.querySelectorAll(".chip")) {
@@ -300,6 +490,11 @@ function render() {
 let focusOrigin;
 let pendingRestore;
 let draftPhoto;
+let draftURL;
+function releaseDraft() {
+  if (draftURL) URL.revokeObjectURL(draftURL);
+  draftURL = undefined;
+}
 function showDialog(html, mode) {
   const bar = $("#notice");
   document.body.append(bar);
@@ -316,7 +511,9 @@ function showDialog(html, mode) {
 modal.addEventListener("close", () => {
   document.body.append($("#notice"));
   modal.replaceChildren();
+  syncListLink();
   pendingRestore = null;
+  releaseDraft();
   draftPhoto = undefined;
   if (focusOrigin?.isConnected) focusOrigin.focus({preventScroll:true});
   else if (focusOrigin?.dataset.place) {
@@ -330,15 +527,15 @@ modal.addEventListener("click", event => {
   if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) modal.close();
 });
 
-function toggleLike(id) {
-  if (!updateBook(next => {
+async function toggleLike(id) {
+  if (!await updateBook(next => {
     const index = next.favorites.indexOf(id);
     if (index < 0) next.favorites.unshift(id);
     else next.favorites.splice(index,1);
   })) return;
   const active = book.favorites.includes(id);
   if (modal.open) {
-    modal.querySelector(".like").setAttribute("aria-pressed", active);
+    modal.querySelector('[data-like="'+id+'"]')?.setAttribute("aria-pressed", active);
   } else {
     (document.querySelector('[data-like="'+id+'"]') || $("#saved")).focus({preventScroll:true});
   }
@@ -362,7 +559,9 @@ function showPlace(id, random = false) {
   showDialog(`
     <div class="detail-wrap" data-id="${id}">
       <div class="photo">${picture(place)}
-        <span class="photo-credit">${book.photos[id] ? "내 사진" : "AI 메뉴 예시"}</span>
+        ${book.photos[id] ? '<button type="button" class="gallery-open" data-gallery="mine"><span class="photo-credit my-credit">내 사진 확대</span></button>' : ""}
+        ${place.gallery ? `<button type="button" class="${book.photos[id] ? "photo-credit gallery-link" : "gallery-open"}" data-gallery="${coverIndex(place)}"><span class="${book.photos[id] ? "" : "photo-credit"}">${photoCount(place)} 보기</span></button>` : ""}
+        ${!book.photos[id] && !place.gallery ? '<span class="photo-credit">AI 메뉴 예시</span>' : ""}
         ${random ? '<span class="draw-label">'+icon("dice")+' 오늘의 한 끼</span>' : ""}
       </div>
       <div class="panel">
@@ -372,6 +571,7 @@ function showPlace(id, random = false) {
           </div>${likeButton(place)}
         </div>
         ${note ? '<p class="my-comment">'+icon("note")+'<span>'+e(note)+'</span></p>' : ""}
+        ${visitStory(place)}
         ${place.tip ? '<p class="tip">'+e(place.tip)+'</p>' : ""}
         <ul class="prices">${items}</ul>
         ${location}
@@ -388,6 +588,7 @@ function showPlace(id, random = false) {
         </div>
       </div>
     </div>`,"detail");
+  syncListLink();
 }
 
 function draw() {
@@ -413,6 +614,7 @@ function editor(id) {
   const title = !place ? "맛집 추가" : custom ? "내 맛집 수정" : "사진과 한 줄 평";
   const [kind,label,cost] = place?.items[0] ?? [MENU.includes(state.menu) ? state.menu : MENU[0], "", null];
   const e = escapeText;
+  releaseDraft();
   draftPhoto = book.photos[id] || "";
   showDialog(`<form class="panel editor" id="place-form" data-id="${id || ""}">
     <h2 id="dialog-heading">${title}</h2>
@@ -433,12 +635,12 @@ function editor(id) {
     ` : ""}
     <label class="field">내 한 줄 평<textarea ${custom ? "" : "data-autofocus"} name="note" rows="2" maxlength="140" placeholder="다음에 또 먹고 싶은 메뉴, 기억할 점">${e(book.notes[id] || "")}</textarea></label>
     <div class="photo-edit">
-      <img id="sample" alt="선택한 사진 미리보기" ${draftPhoto ? 'src="'+draftPhoto+'"' : "hidden"}>
+      <img id="sample" alt="선택한 사진 미리보기" ${draftPhoto ? 'src="'+photoURL(id)+'"' : "hidden"}>
       <button type="button" class="secondary" data-action="choose">${icon("plus")} 사진 선택</button>
       <input id="upload" type="file" accept="image/jpeg,image/png,image/webp" hidden>
       <button class="text-btn" data-action="remove-photo" type="button" ${draftPhoto ? "":"hidden"}>사진 빼기</button>
     </div>
-    <p class="help hint">사진과 기록은 이 브라우저에만 저장돼요. 수첩 관리에서 백업할 수 있어요.</p>
+    <p class="help hint">사진은 20MB까지 원본 그대로 이 브라우저에 저장돼요. 사진에 담긴 위치 정보도 백업에 포함될 수 있어요.</p>
     <div class="actions">
       <button type="button" class="secondary" data-action="back">취소</button>
       <button type="submit" class="primary">저장하기</button>
@@ -454,38 +656,31 @@ async function loadUserPhoto(input) {
   const form = input.form;
   const submit = form.querySelector("[type=submit]");
   submit.disabled = true;
-  let bitmap;
+  let url;
   try {
-    if (file.size > 20000000 || !["image/png", "image/jpeg", "image/webp"].includes(file.type)) throw new Error();
-    bitmap = await createImageBitmap(file);
+    if (file.size > photoLimit || !photoTypes.includes(file.type)) throw new Error();
+    const original = file.slice(0,file.size,file.type);
+    const image = new Image();
+    url = URL.createObjectURL(original);
+    image.src = url;
+    await image.decode();
     if (!form.isConnected) return;
-    const canvas = document.createElement("canvas");
-    const factor = Math.min(1,960/Math.max(bitmap.width,bitmap.height));
-    canvas.width = Math.max(1,Math.round(bitmap.width*factor));
-    canvas.height = Math.max(1,Math.round(bitmap.height*factor));
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
-    let encoded;
-    for (const quality of [.86,.7,.56,.4]) {
-      encoded = canvas.toDataURL("image/jpeg",quality);
-      if (encoded.length < 290000) break;
-    }
-    if (!encoded.startsWith("data:image/jpeg;") || encoded.length >= 290000) throw new Error();
-    draftPhoto = encoded;
-    $("#sample").src = encoded;
+    releaseDraft();
+    draftPhoto = original;
+    draftURL = url;
+    url = undefined;
+    $("#sample").src = draftURL;
     $("#sample").hidden = false;
     form.querySelector('[data-action="remove-photo"]').hidden = false;
   } catch {
     if (form.isConnected) notice("20MB 이하의 JPG, PNG, WebP 사진을 선택해 주세요.");
   } finally {
-    bitmap?.close();
+    if (url) URL.revokeObjectURL(url);
     submit.disabled = false;
   }
 }
 
-function saveEntry(form) {
+async function saveEntry(form) {
   const data = new FormData(form);
   const value = key => (data.get(key) || "").trim();
   const added = !form.dataset.id;
@@ -499,7 +694,7 @@ function saveEntry(form) {
   if (added && book.added.length >= 1000) return notice("수첩에는 최대 1,000곳까지 추가할 수 있어요.");
   const duplicate = custom && allPlaces().find(p => p.id !== id && p.area === value("area") && normalize(p.name) === normalize(value("name")));
   if (duplicate) return notice("이 동네에 같은 이름이 있어요. 지점명을 붙이거나 기존 기록을 수정해 주세요.");
-  if (!updateBook(next => {
+  if (!await updateBook(next => {
     if (custom) {
       const kind = value("kind");
       const entry = {id,area:value("area"),name:value("name"),address:value("address"),photo:defaultPhotos[kind],
@@ -512,6 +707,8 @@ function saveEntry(form) {
     if (draftPhoto) next.photos[id] = draftPhoto;
     else delete next.photos[id];
   })) return;
+  if (!form.isConnected || !modal.open) return;
+  releaseDraft();
   if (added || !results().some(p => p.id === id)) {
     const keepPersonal = state.personal && mine(getPlace(id));
     resetFilters();
@@ -549,9 +746,9 @@ function home() {
   window.scrollTo(0,0);
 }
 
-function saveProfile(form) {
+async function saveProfile(form) {
   const data = new FormData(form);
-  if (!updateBook(next => {
+  if (!await updateBook(next => {
     next.profile = {
       title: data.get("title").trim() || defaults.title,
       intro: data.get("intro").trim() || defaults.intro,
@@ -564,10 +761,12 @@ function saveProfile(form) {
 }
 
 function manageBook() {
-  const hidden = book.hidden.map(getPlace);
+  const hidden = book.hidden.map(getPlace).filter(Boolean);
+  const archived = ARCHIVED_IDS.some(id => book.favorites.includes(id) || book.notes[id] || book.photos[id]);
   showDialog(`<div class="panel settings-panel">
     <h2 id="dialog-heading">수첩 관리</h2>
     <p class="help">직접 추가한 곳 ${book.added.length} · 작성한 한 줄 평 ${Object.keys(book.notes).length} · 내 사진 ${Object.keys(book.photos).length}</p>
+    ${archived ? '<p class="hint">목록에서 빠진 가게의 기록도 백업에 함께 보관돼요.</p>' : ""}
     <button type="button" class="text-btn" data-action="customize">${icon("edit")} 수첩 이름과 첫 화면 바꾸기</button>
     <h3>기록 옮기기</h3>
     <p class="hint">${transient ? "현재 창을 닫으면 기록이 사라져요. 지금 백업해 주세요." : "기록은 지금 쓰는 브라우저에 저장돼요. 기기나 브라우저를 바꾸기 전에 사진과 기록을 한 파일로 보관하세요."}</p>
@@ -581,9 +780,14 @@ function manageBook() {
   </div>`, "settings-modal");
 }
 
-function exportBook() {
+async function exportBook() {
   const a = document.createElement("a");
-  const blob = new Blob([JSON.stringify(book)],{type:"application/json"});
+  let blob;
+  try {
+    blob = new Blob([JSON.stringify(await portableBook(book))],{type:"application/json"});
+  } catch {
+    return notice("사진을 읽을 수 없어 백업을 만들지 못했어요.");
+  }
   a.download = "한끼수첩-"+new Date(Date.now()+9*3600000).toISOString().slice(0,10)+".json";
   a.href = URL.createObjectURL(blob);
   document.body.append(a);
@@ -597,7 +801,7 @@ async function importBook(input) {
   input.value = "";
   if (!file) return;
   try {
-    if (file.size > 10000000) throw new Error();
+    if (!file.size) throw new Error();
     const candidate = validatedBook(JSON.parse(await file.text()));
     if (!input.isConnected) return;
     pendingRestore = candidate;
@@ -628,13 +832,14 @@ async function copyAddress(id) {
   }
 }
 
-modal.addEventListener("click", event => {
+modal.addEventListener("click", async event => {
   const button = event.target.closest("button");
   if (!button) return;
   const id = button.closest("[data-id]")?.dataset.id;
+  if (button.dataset.gallery !== undefined) return openGallery(getPlace(id),button.dataset.gallery);
   if (button.dataset.like) return toggleLike(button.dataset.like);
   if (button.dataset.unhide) {
-    if (updateBook(next => { next.hidden = next.hidden.filter(item => item !== button.dataset.unhide); })) manageBook();
+    if (await updateBook(next => { next.hidden = next.hidden.filter(item => item !== button.dataset.unhide); }) && button.isConnected && modal.open) manageBook();
     return;
   }
   switch (button.dataset.action) {
@@ -645,13 +850,14 @@ modal.addEventListener("click", event => {
     case "copy": copyAddress(id); break;
     case "choose": $("#upload").click(); break;
     case "remove-photo":
+      releaseDraft();
       draftPhoto = "";
       $("#sample").hidden = true;
       $("#sample").removeAttribute("src");
       button.hidden = true;
       break;
     case "hide":
-      if (updateBook(next => next.hidden.push(id))) {
+      if (await updateBook(next => next.hidden.push(id))) {
         modal.close();
         notice("숨겼어요. 수첩 관리에서 다시 볼 수 있어요.");
       }
@@ -664,7 +870,7 @@ modal.addEventListener("click", event => {
       </div>`, "settings-modal");
       break;
     case "confirm-delete":
-      if (updateBook(next => {
+      if (await updateBook(next => {
         next.added = next.added.filter(p => p.id !== id);
         next.favorites = next.favorites.filter(item => item !== id);
         delete next.notes[id];
@@ -680,7 +886,7 @@ modal.addEventListener("click", event => {
     case "import": $("#import").click(); break;
     case "export": exportBook(); break;
     case "restore":
-      if (pendingRestore && updateBook(next => Object.assign(next, pendingRestore))) {
+      if (pendingRestore && await updateBook(next => Object.assign(next, pendingRestore))) {
         modal.close();
         home();
         notice("수첩을 복원했어요.");
@@ -699,11 +905,11 @@ modal.addEventListener("change", event => {
   if (event.target.id === "import") importBook(event.target);
 });
 
-function setup() {
-  readListLink();
+async function setup() {
+  useBook(await readBook());
+  state.personal = book.profile.personal;
+  const shared = readListLink();
   document.querySelectorAll("[data-icon]").forEach(node => { node.outerHTML = icon(node.dataset.icon); });
-  $("#categories").innerHTML = ["", ...filters].map(menu =>
-    `<button type="button" class="chip" data-menu="${menu}">${menu === pickFilter ? icon("star") : menu ? foodIcon(menu) : icon("grid")}${menu || "전체"}</button>`).join("");
   $("#home").addEventListener("click", event => {
     event.preventDefault(); home();
   });
@@ -763,15 +969,26 @@ function setup() {
     }
   });
   render();
+  if (shared) {
+    const opener = document.querySelector('[data-place="'+shared.id+'"]');
+    if (opener) {
+      opener.focus({preventScroll:true});
+      showPlace(shared.id);
+    }
+  }
   // Do not replace focused cards on each tick if the hours filter has not changed.
   setInterval(() => {
     if (!state.open || modal.open || document.hidden) return;
     const displayed = [...$("#cards").querySelectorAll("[data-place]")].map(b => b.dataset.place);
     if (results().map(p => p.id).join() !== displayed.join()) render();
   }, 15000);
-  document.addEventListener("visibilitychange", () => {
+  document.addEventListener("visibilitychange", async () => {
     if (!document.hidden && !modal.open) {
-      if (!transient) book = readBook();
+      if (!transient && !saving) {
+        const current = book;
+        const next = await readBook();
+        if (current === book && !saving && !modal.open) useBook(next);
+      }
       render();
     }
   });
