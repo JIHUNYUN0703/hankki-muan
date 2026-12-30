@@ -9,6 +9,7 @@ OpenAI 내장 이미지 생성 도구(image_gen)로 만든 메뉴 예시입니�
 | [food-c.webp](food-c.webp) | 매운돈코츠라멘 | 쫄면과 돈까스 | 부대찌개 | 물냉면 |
 | [food-d.webp](food-d.webp) | 픽업용 부대찌개 밀키트 | 비빔냉면 | 물칡냉면 | 치즈와 피망을 넣은 돈까스 |
 | [food-e.webp](food-e.webp) | 간짜장과 소스 | 탕수육 | 소스를 부은 간짜장 | 돈까스와 쫄면 |
+| [food-f.webp](food-f.webp) | 눈꽃치즈돈까스 | 유니짜장 | 데미그라스돈까스 | 숯불 로스카츠 |
 
 [첫 화면 부대찌개](budae.webp)는 한 장의 가로 사진입니다. 로고와 작은 메뉴 아이콘은 직접 작성한 SVG입니다.
 
@@ -80,4 +81,16 @@ Top left: High angle editorial photo in a modest old Korean Chinese restaurant. 
 Top right: Tangsu-yuk, old-school Korean Chinese sweet and sour pork. Enticing heap of irregular crispy golden elongated battered boneless pork strips drizzled with glossy translucent amber-red sweet and sour sauce, black wood ear mushrooms, slices of carrot, cucumber, onions, on a classic red patterned white oval plate. Oblique close shot from a low angle. Retro Korean diner table.
 Bottom left: Extreme close overhead view of a white bowl with a red geometric rim, filled with freshly cooked springy yellow wheat noodles mostly covered in a shiny dark black-brown ganjjajang sauce freshly stir-fried with many chunky diced onions and little morsels of pork. Some noodles at one side. Small garnish of fresh matchstick cucumber. A plate of yellow pickled radishes blurred in the far upper corner on a pale speckled table.
 Bottom right: Three quarter angle on a generous Korean pork cutlet dinner. White plate with large thin breaded crispy fried pork loin cutlet, glossy brown demi-glace sauce across the center, small rounded mound of white rice, shredded cabbage, and small side portion of spicy red Korean chewy jjolmyeon noodles with julienned cucumber next to the cutlet. Bright natural window light. Show delicious golden panko texture and a crispy edge.
+```
+
+### food-f.webp
+
+```text
+Use case: photorealistic-natural
+Asset type: one 2-by-2 editorial food photography contact sheet for a Korean food journal website, full bleed landscape 3:2 canvas, highest resolution (2400x1600 if possible).
+Composition: exactly 4 different horizontal rectangular photographs as four identical sized quadrants, hard seams at exact center vertically and horizontally. No padding, no borders, no white gaps, no lettering, no type anywhere. EACH is a separate rich and enticing, authentic Korean restaurant food photograph with unique camera angle & light, food large in frame, focused on the central ingredients, dish stretching to frame edges, slightly cropped. Natural messiness, light catching the handsome texture of the ingredients. Varied real lived-in Korean tabletops and ceramic tableware as described. The four adjacent evenly sized PHOTOGRAPHS must meet edge to edge without any gutter. Absolutely no seafood or fish cakes anywhere. No humans or hands; no text, no logos, no cutouts, no watermarks, not 3D.
+Top left: An inviting close high-angle photo at a small Korean noodle shop in Namak of a single snow cheese donkkaseu. One golden panko breaded pork cutlet on an oval speckled cream plate, cut into seven substantial slices, topped with dark sauce and a fluffy snowy cap of finely shaved white cheese over its center. Crunchy edges visible. Small mound of shredded cabbage and a cherry tomato at the back. Soft pale timber table, diffused window light.
+Top right: Authentic Korean Chinese yuni jjajangmyeon in a white fluted ceramic noodle bowl. A very generous blanket of dark glossy brown-black bean sauce, made with finely ground pork crumbles and very finely minced onions, over bouncy yellow wheat noodles partly peeking out. The sauce is fine grained, distinctly minced, no large cubes. Skinny julienne of vivid green cucumber on top. Yellow pickled radish dish peeks from the back, deep burgundy table. Dramatic side-light on the luscious sauce, intimate close-up from only slightly above.
+Bottom left: Korean Japanese diner, delicious thin and extra wide golden pork loin cutlet sliced into parallel strips, plentiful rich warm creamy caramel-brown demi-glace sauce poured across the center, some corners still crispy. White rice, ribbons of shredded cabbage with dressing and one broccoli floret at the edge of a large white plate. Indirect afternoon light, cozy wooden counter. Shot from directly overhead with cutlet diagonal across the frame.
+Bottom right: Low macro shot of a robust, thick juicy charcoal-smoked Japanese pork loin rosu katsu served already sliced in a neat row. Cross sections of cooked pale white pork with a small glistening fat cap showing inside deeply golden, distinct coarse crisp panko. Served dry on a metal wire rack set into a dark charcoal ceramic plate. A dab of green wasabi and a little pile of flake salt, blurred shredded cabbage behind. Warm directional light on a rustic dark wooden tabletop.
 ```

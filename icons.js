@@ -1,5 +1,6 @@
 // The category drawings share the same porcelain bowl, with a different rim, food and toppings.
 const lines = {
+  star: '<path d="M12 2l3.1 6.35 7 .98-5.08 4.95 1.22 7L12 18l-6.24 3.28 1.22-7L1.9 9.33l7-.98Z" fill="#ffce46" stroke="#7f420c" stroke-width="1.6"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   pin: '<path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
   search: '<circle cx="10.4" cy="10.4" r="7.5"/><path d="m16 16 5.5 5.5"/>',
