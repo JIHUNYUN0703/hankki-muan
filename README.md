@@ -6,7 +6,7 @@
 
 남악·무안·목포의 맛집을 찾아보고 내 취향을 기록하는 GitHub Pages 연습 프로젝트입니다. 한 파일 버전은 사진, 글꼴, 코드가 모두 들어 있어 브라우저에서 페이지를 저장하면 오프라인으로도 열 수 있습니다. 지도와 정보 출처는 인터넷에 연결해야 열립니다.
 
-[강추 메뉴 4가지](https://jihunyun0703.github.io/hankki-muan/?menu=강추#restaurants) · [목포 중식](https://jihunyun0703.github.io/hankki-muan/?area=목포&menu=중식#restaurants) · [남악옥천냉면](https://jihunyun0703.github.io/hankki-muan/?place=okcheon) · [신한천칡냉면본점](https://jihunyun0703.github.io/hankki-muan/?place=shinhan) · [목포 냉면](https://jihunyun0703.github.io/hankki-muan/?area=목포&menu=냉면#restaurants) · [돈까스](https://jihunyun0703.github.io/hankki-muan/?menu=돈까스#restaurants) · [부대찌개](https://jihunyun0703.github.io/hankki-muan/?menu=부대찌개#restaurants)
+[강추 메뉴 4가지](https://jihunyun0703.github.io/hankki-muan/?menu=강추#restaurants) · [목포 중식](https://jihunyun0703.github.io/hankki-muan/?area=목포&menu=중식#restaurants) · [해제반점 간짜장](https://jihunyun0703.github.io/hankki-muan/?place=haeje) · [남악옥천냉면](https://jihunyun0703.github.io/hankki-muan/?place=okcheon) · [신한천칡냉면본점](https://jihunyun0703.github.io/hankki-muan/?place=shinhan) · [목포 냉면](https://jihunyun0703.github.io/hankki-muan/?area=목포&menu=냉면#restaurants) · [돈까스](https://jihunyun0703.github.io/hankki-muan/?menu=돈까스#restaurants) · [부대찌개](https://jihunyun0703.github.io/hankki-muan/?menu=부대찌개#restaurants)
 
 [남악 라멘](https://jihunyun0703.github.io/hankki-muan/?menu=라멘#restaurants) · [목포 한식](https://jihunyun0703.github.io/hankki-muan/?area=목포&menu=한식#restaurants) · [하당 갈비탕](https://jihunyun0703.github.io/hankki-muan/?menu=갈비탕#restaurants) · [하당 김밥](https://jihunyun0703.github.io/hankki-muan/?menu=김밥#restaurants) · [하당 닭꼬치](https://jihunyun0703.github.io/hankki-muan/?menu=닭꼬치#restaurants)
 
@@ -27,7 +27,7 @@
 
 ## 식당을 고른 기준
 
-직접 추천한 남악 9곳, 목포 13곳, 무안 삼향읍 1곳까지 모두 23곳을 담았습니다. 2026년 12월 30일 기준으로 공개 메뉴와 후기를 참고했습니다. 가격을 확인하지 못한 메뉴는 가격을 비워 뒀습니다.
+직접 추천한 남악 9곳, 목포 14곳, 무안 삼향읍 1곳까지 모두 24곳을 담았습니다. 2026년 12월 30일 기준으로 공개 메뉴와 후기를 참고했습니다. 가격을 확인하지 못한 메뉴는 가격을 비워 뒀습니다.
 
 대성한식맛집은 광고나 홍보 부탁 없이 제가 좋아서 자주 가는 단골집입니다. 가게 상세 화면에서 직접 찍은 사진 13장을 넘겨 보세요. 길라멘도 직접 찍은 사진 1장을 실었습니다. 사진을 누르면 크게 볼 수 있고, 휴대폰에서는 좌우로 밀고 키보드에서는 방향키를 눌러 넘길 수 있습니다.
 
@@ -49,7 +49,7 @@
 | 부대찌개 | [킹콩부대찌개 전남도청점](https://www.diningcode.com/profile.php?rid=0S9oM5GyFHE8) · [지점 주소](https://diningtalk.co.kr/s/z75z9qndoc), [땅스부대찌개 남악점](https://www.diningcode.com/profile.php?rid=40LMGk9yFPWo) · [오리지널 방문 포장가](https://tsbudae.com/brand/?c=55&gbn=viewok&gp=1&ix=2&s=) |
 | 돈까스 | [옛날돈까스](https://www.diningcode.com/profile.php?rid=SwyyHMww7UU8) · [무안 삼향읍 영산로 1300](https://www.siksinhot.com/P/874460), [오면당](https://autoreserve.com/ko/restaurants/1BugBTwMbqGZxYrVxnj2) · [우동 육수 재료](https://citybeat.kr/전남-무안군-우동-업체-정보-추천-top-6/), [긴자료코 무안남악점](https://www.diningcode.com/profile.php?rid=MI665Z1xXsYm), [정동 남악점](https://www.diningcode.com/profile.php?rid=OtkU9humXQab) |
 | 라멘 | [길라멘](https://www.diningcode.com/profile.php?rid=6OoTKiiIDXTK) · 사골 육수의 돈코츠라멘과 매운돈코츠라멘 |
-| 중식·간짜장 | [학동반점](https://www.diningcode.com/profile.php?rid=LD0lUcySQMnH), [글로리반점](https://www.diningcode.com/profile.php?rid=9TLQnuedAh9r), [서울대중반점](https://www.diningcode.com/profile.php?rid=3Csg31rhfrcK) · [목포시 등록명 서울대중음식점](https://biz.mokpo.go.kr/www/life_welfare/industry_economy/regional_economy/good_price), [서해반점](https://www.diningcode.com/profile.php?rid=vOmNZDo0SKAf) |
+| 중식·간짜장 | [학동반점](https://www.diningcode.com/profile.php?rid=LD0lUcySQMnH), [글로리반점](https://www.diningcode.com/profile.php?rid=9TLQnuedAh9r), [서울대중반점](https://www.diningcode.com/profile.php?rid=3Csg31rhfrcK) · [목포시 등록명 서울대중음식점](https://biz.mokpo.go.kr/www/life_welfare/industry_economy/regional_economy/good_price), [서해반점](https://www.diningcode.com/profile.php?rid=vOmNZDo0SKAf), [해제반점](https://www.diningcode.com/profile.php?rid=WCbaWDeKw1dE) · 일요일 영업은 공개 시간표와 방문 후기가 달라 전화 확인을 권합니다. |
 | 칼국수 | [옥암칼국수](https://www.diningcode.com/profile.php?rid=uFqAMHeQH20f) · 얼큰이 칼국수 2인 가격입니다. 육수 재료는 매장 확인이 필요합니다. |
 | 콩국수 | [유달면옥 본점](https://www.diningcode.com/profile.php?rid=wqaOu07Cy3AZ) · 콩국수만 추천합니다. |
 | 육개장 | [담소육개장](https://www.diningcode.com/profile.php?rid=RPDhFGc6wkxM) · 궁중육개장 기준 |

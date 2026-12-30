@@ -93,6 +93,14 @@ const PLACES = [
     closedWeeks: {0:[1,3]}
   },
   {
+    id: "haeje", name: "해제반점", area: "목포", neighborhood: "산정동", photo: "a1",
+    items: [["간짜장", "간짜장", 7000]], alias: "연동 목포해제반점",
+    intro: "산정동에서 간짜장 먹을 땐 해제반점도 괜찮더라고요.",
+    tip: "간짜장에 반숙 달걀프라이를 얹어 준다는 후기가 있어요. 볶을 때 해산물이 들어가는지는 주문 전에 확인해 주세요.",
+    address: "산정로150번길 15", phone: "061-277-5153", source: "WCbaWDeKw1dE",
+    hours: "11:30~19:00 · 일요일 영업은 전화로 확인해 주세요.", days: MON_TO_SAT, slots: [[1130,1900]]
+  },
+  {
     id: "samsung", name: "삼성식육식당", area: "목포", neighborhood: "하당", photo: "h0",
     items: [["갈비탕", "갈비탕", 15000]], alias: "상동 하당삼성아파트 삼성아파크 삼성식육식장 가성비",
     intro: "여긴 갈비탕이 기가 막혀요. 양도 푸짐하고 가성비도 좋아요.",
