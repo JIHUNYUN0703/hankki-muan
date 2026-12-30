@@ -126,6 +126,15 @@ const PLACES = [
     hours: "영업시간은 매장에 확인해 주세요."
   },
   {
+    id: "sol", name: "솔분식", area: "목포", neighborhood: "대성동", photo: "a0",
+    specialties: ["돈까스", "쫄면"], alias: "목포솔분식 가성비 학창 시절 추억",
+    items: [["돈까스", "돈까스", 11000], ["쫄면", "쫄면", 8000]], photosByKind: {"쫄면":"a3"},
+    intro: "가성비도 좋고, 학창 시절 추억이 담긴 집이에요.",
+    tip: "솔분식 하면 제 학창 시절이 떠올라요. 가성비도 좋은 집이에요. 점심에만 문을 열어요.",
+    address: "삼일로 49", phone: "061-278-6733", source: "byRgHbf3Gwkg",
+    hours: "11:00~15:00 · 수요일 휴무", days: [0,1,2,4,5,6], slots: [[1100,1500]]
+  },
+  {
     id: "gil", name: "길라멘", area: "남악", alias: "길라면 돈코츠라면",
     gallery: [
       ["assets/food/gil/01.jpg", "차슈와 반숙 달걀, 파를 올린 길라멘의 라멘"]
