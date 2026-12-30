@@ -146,7 +146,9 @@ h2 {font-weight:810;line-height:1.25;letter-spacing:-.045em;font-size:27px}
 .sheet-i {background-image:url('assets/food/gimbap.webp')}
 .sheet-j {background-image:url('assets/food/dakkochi.webp')}
 .sheet-k {background-image:url('assets/food/food-k.webp')}
-.sheet-h,.sheet-i,.sheet-j {background-size:cover;background-position:center}
+.sheet-l {background-image:url('assets/food/yukhoe-bibimbap.webp')}
+.sheet-m {background-image:url('assets/food/saenggogi.webp')}
+.sheet-h,.sheet-i,.sheet-j,.sheet-l,.sheet-m {background-size:cover;background-position:center}
 .q1,.q3 {--x:99%}
 .q0,.q1 {--y:5%}
 .q2,.q3 {--y:95%}
@@ -310,8 +312,9 @@ dialog[open] {animation:appear .18s ease-out}
 dialog .notice {position:sticky;bottom:18px;margin:0 auto;transform:none;left:auto}
 @media (min-width:901px) {
   .cards:has(> .card:nth-child(4):last-child) {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .menu-bar {display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
-  .menu-bar:has(.chip:nth-child(15):last-child) .chip:first-child {
+  .menu-bar {display:grid;grid-template-columns:repeat(8,minmax(max-content,1fr))}
+  .menu-bar:has(.chip:nth-child(17)) {grid-template-columns:repeat(9,minmax(max-content,1fr))}
+  .menu-bar:has(.chip:is(:nth-child(15),:nth-child(17)):last-child) .chip:first-child {
     grid-row:span 2;height:100%;border-radius:16px;flex-direction:column;
   }
 }
@@ -351,6 +354,9 @@ dialog .notice {position:sticky;bottom:18px;margin:0 auto;transform:none;left:au
   .eyebrow {font-size:22px}
   .pick {font-size:21px;right:22px;bottom:22px}
   .menu-bar {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:22px 0 28px}
+  .menu-bar:has(.chip:nth-child(16):last-child) {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .menu-bar:has(.chip:nth-child(17)) {grid-template-columns:repeat(6,minmax(max-content,1fr))}
+  .menu-bar:has(.chip:nth-child(17):last-child) .chip:first-child {grid-column:span 2}
   .chip {padding:0 5px;gap:4px;font-size:14px;height:44px}
   .chip .food-icon {width:25px;height:25px}
   .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -404,6 +410,12 @@ dialog .notice {position:sticky;bottom:18px;margin:0 auto;transform:none;left:au
   .search {width:100%;margin-top:26px}
   .search input {letter-spacing:-.03em}
   .menu-bar {margin:20px 0 24px;gap:6px}
+  .menu-bar:has(.chip:nth-child(17)) {grid-template-columns:repeat(10,minmax(0,1fr))}
+  .menu-bar:has(.chip:nth-child(17)) .chip {grid-column:span 2}
+  .menu-bar:has(.chip:nth-child(17):last-child) .chip:nth-child(-n+2) {
+    grid-column:span 5;flex-direction:row;height:44px;
+  }
+  .chip[data-menu="육회비빔밥"] {font-size:clamp(11px,3.35vw,14px);letter-spacing:-.06em}
   .chip {flex-direction:column;height:64px;border-radius:14px;font-size:14px;gap:4px;line-height:1.15}
   .chip .icon {width:22px;height:24px}
   .chip .food-icon {width:24px;height:24px}

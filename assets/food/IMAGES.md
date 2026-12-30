@@ -22,7 +22,7 @@ OpenAI 내장 이미지 생성 도구(image_gen)로 만든 메뉴 예시입니�
 | [food-g.webp](food-g.webp) | 제육볶음 | 삼겹김치찌개 | 우삼겹순두부찌개 | 부대찌개 |
 | [food-k.webp](food-k.webp) | 얼큰이 칼국수 | 콩국수 | 육개장 | 옛날돈까스 |
 
-[첫 화면 부대찌개](budae.webp), [갈비탕](galbitang.webp), [김밥](gimbap.webp), [닭꼬치](dakkochi.webp)는 각각 한 장의 가로 사진입니다. 로고와 작은 메뉴 아이콘은 직접 작성한 SVG입니다.
+[첫 화면 부대찌개](budae.webp), [갈비탕](galbitang.webp), [김밥](gimbap.webp), [닭꼬치](dakkochi.webp), [육회비빔밥](yukhoe-bibimbap.webp), [생고기](saenggogi.webp)는 각각 한 장의 가로 사진입니다. 로고와 작은 메뉴 아이콘은 직접 작성한 SVG입니다.
 
 ## AI 이미지 생성 프롬프트
 
@@ -153,4 +153,24 @@ TOP RIGHT: Authentic Korean summer kongguksu 콩국수, a round stainless steel 
 BOTTOM LEFT: Traditional Korean yukgaejang 육개장. Round glossy dark earthenware Korean bowl full of bright red beef soup, heaping shreds of long, tender simmered beef brisket, long split green and white scallions, brown gosari bracken shoots, a few bean sprouts. Fine droplets of delicious chili oil, very appetizing. A small steel bowl of white rice on the side faintly in background. NO noodles.
 BOTTOM RIGHT: Old-fashioned Korean 경양식 옛날돈까스. A very broad thin breaded fried pork cutlet on an oval cream porcelain plate, crispy golden crumb edges and glossy, rich brown demi-glace sauce poured over much of it. One end has been cut into two neat small strips revealing the white pork inside. Scoop of white rice and shredded cabbage with a few lines of pink dressing at back. Familiar Korean diner comfort food.
 No seafood or fish of any kind, no words, no signage, no logos, no hands, no people, no watermarks or frames.
+```
+
+### yukhoe-bibimbap.webp
+
+```text
+Use case: photorealistic-natural
+Asset type: A landscape menu example for a personal Korean restaurant notebook, 3:2, high resolution, one real-life style food photograph.
+Subject: An appetizing bowl of Korean 육회비빔밥 (yukhoe bibimbap), southern Korean neighborhood restaurant style. A generous small mound of thin, irregular short matchsticks of fresh crimson raw beef, lightly dressed in sesame oil and scattered toasted sesame seeds, in the very center of a broad low brushed stainless steel Korean bibimbap bowl. Surround the beef loosely with vivid shredded green lettuce, bean sprouts with yellow tips, slivers of carrot, pale radish and a few cucumber matchsticks. White rice grains peek out underneath. A little thick red gochujang tucked against one edge. Keep distinctive pink-red beef as the focus.
+Composition: Natural close-up looking down from about 50 degrees, framed horizontally on a simple warm brown wooden tabletop. The large round bowl fills most of the frame with some rim visible. Keep the most interesting textures in the central half so they survive a wide crop. Very subtle depth of field and soft side light from a window, sharp center, realistic texture and color.
+Constraints: No text, no watermark, no brands, no people, no hands, no seafood, no fish, no seaweed, no egg covering the beef, no cooked or minced meat, no steam, no collage.
+```
+
+### saenggogi.webp
+
+```text
+Use case: photorealistic-natural
+Asset type: Single landscape 3:2 food photograph for a Korean restaurant guide. This is an illustrative menu example.
+Subject: Jeollanam-do Korean Hanwoo saenggogi (한우 생고기, 육사시미) served at a modest butcher's restaurant in Mokpo. On a wide oval plain white porcelain platter, a generous array of individually hand-cut, slightly overlapping slices of deep ruby lean raw beef, cut across the grain into short broad irregular rectangles around 4 mm thick and 4 cm long. The beef is moist, fresh and unseasoned. A few delicate white streaks and subtle visible muscle grain distinguish the slices. Arrange the pieces in natural loose overlapping rows on the plate. One small round white saucer of thick, dark scarlet Korean crushed garlic and chili dipping sauce with sesame oil at the back right. The plate sits on a warm medium brown wooden table in a neighborhood Korean restaurant.
+Framing and mood: horizontal, close up from 40 degrees above, soft daylight, realistic natural colors. Food fills almost the entire frame, sharply focused meat texture through the center, enough edge of the white dish to read clearly, unobtrusive background. Make the center attractive even in an extra-wide crop.
+Constraints: No text or signs, no branding or logo, no watermark, no people, no collage. No seafood, fish, egg, rice or steak. No minced meat or julienne cuts. No blood or liquid pooled on the plate.
 ```

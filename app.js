@@ -6,7 +6,7 @@ const modal = $("#dialog");
 const storageKey = "hankki-muan-v1";
 const pickFilter = "강추";
 const filters = [pickFilter, ...MENU];
-const defaultPhotos = {"부대찌개":"b1", "한식":"g0", "갈비탕":"h0", "육개장":"k2", "돈까스":"a0", "김밥":"i0", "닭꼬치":"j0", "중식":"e1", "간짜장":"a1", "라멘":"a2", "쫄면":"a3", "냉면":"b0", "칼국수":"k0", "콩국수":"k1"};
+const defaultPhotos = {"부대찌개":"b1", "한식":"g0", "갈비탕":"h0", "육개장":"k2", "육회비빔밥":"l0", "생고기":"m0", "돈까스":"a0", "김밥":"i0", "닭꼬치":"j0", "중식":"e1", "간짜장":"a1", "라멘":"a2", "쫄면":"a3", "냉면":"b0", "칼국수":"k0", "콩국수":"k1"};
 const defaults = {title:$("#book-name").textContent, intro:$("#intro").textContent, personal:false};
 const state = { menu: "", area: "", saved: false, open: false, query: "", personal: false };
 const initial = () => ({version:1, added:[], favorites:[], hidden:[], notes:{}, photos:{}, profile:{...defaults}});
@@ -205,7 +205,7 @@ function searchWords(text) {
 }
 
 // A side dish in a price list doesn't make the restaurant a specialist.
-const parentMenu = {"간짜장":"중식", "갈비탕":"한식", "육개장":"한식"};
+const parentMenu = {"간짜장":"중식", "갈비탕":"한식", "육개장":"한식", "육회비빔밥":"한식", "생고기":"한식"};
 function categories(place) {
   const kinds = place.specialties ?? [place.items[0][0]];
   const parents = kinds.map(kind => parentMenu[kind]).filter(Boolean);
@@ -372,7 +372,7 @@ function card(place) {
   const item = featuredItem(place);
   const price = item[2];
   const note = book.notes[place.id];
-  const extra = place.items.length - 1;
+  const extra = place.portionSizes ? 0 : place.items.length - 1;
   const line = note || place.intro || place.address || "내가 추가한 맛집";
   return `<li class="card">
     <div class="photo">${picture(place)}

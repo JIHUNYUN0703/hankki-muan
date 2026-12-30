@@ -10,7 +10,7 @@
 
 [남악 라멘](https://jihunyun0703.github.io/hankki-muan/?menu=라멘#restaurants) · [목포 한식](https://jihunyun0703.github.io/hankki-muan/?area=목포&menu=한식#restaurants) · [하당 갈비탕](https://jihunyun0703.github.io/hankki-muan/?menu=갈비탕#restaurants) · [하당 김밥](https://jihunyun0703.github.io/hankki-muan/?menu=김밥#restaurants) · [하당 닭꼬치](https://jihunyun0703.github.io/hankki-muan/?menu=닭꼬치#restaurants)
 
-[무안 옛날돈까스](https://jihunyun0703.github.io/hankki-muan/?place=yetnal) · [옥암칼국수](https://jihunyun0703.github.io/hankki-muan/?place=okam) · [유달면옥 콩국수](https://jihunyun0703.github.io/hankki-muan/?place=yudal) · [담소육개장](https://jihunyun0703.github.io/hankki-muan/?place=damso)
+[무안 옛날돈까스](https://jihunyun0703.github.io/hankki-muan/?place=yetnal) · [옥암칼국수 얼큰이 칼국수](https://jihunyun0703.github.io/hankki-muan/?place=okam) · [유달면옥 콩국수](https://jihunyun0703.github.io/hankki-muan/?place=yudal) · [담소육개장](https://jihunyun0703.github.io/hankki-muan/?place=damso) · [우미식육식당 육회비빔밥](https://jihunyun0703.github.io/hankki-muan/?place=umi) · [등대식육식당 생고기](https://jihunyun0703.github.io/hankki-muan/?place=deungdae)
 
 [대성한식맛집 방문 사진 13장](https://jihunyun0703.github.io/hankki-muan/?place=daeseong) · [길라멘 방문 사진](https://jihunyun0703.github.io/hankki-muan/?place=gil)
 
@@ -27,7 +27,7 @@
 
 ## 식당을 고른 기준
 
-직접 추천한 남악 9곳, 목포 11곳, 무안 삼향읍 1곳까지 모두 21곳을 담았습니다. 2026년 12월 30일 기준으로 공개 메뉴와 후기를 참고했습니다. 가격을 확인하지 못한 메뉴는 가격을 비워 뒀습니다.
+직접 추천한 남악 9곳, 목포 13곳, 무안 삼향읍 1곳까지 모두 23곳을 담았습니다. 2026년 12월 30일 기준으로 공개 메뉴와 후기를 참고했습니다. 가격을 확인하지 못한 메뉴는 가격을 비워 뒀습니다.
 
 대성한식맛집은 광고나 홍보 부탁 없이 제가 좋아서 자주 가는 단골집입니다. 가게 상세 화면에서 직접 찍은 사진 13장을 넘겨 보세요. 길라멘도 직접 찍은 사진 1장을 실었습니다. 사진을 누르면 크게 볼 수 있고, 휴대폰에서는 좌우로 밀고 키보드에서는 방향키를 눌러 넘길 수 있습니다.
 
@@ -41,6 +41,8 @@
 | 메뉴 | 참고한 식당별 자료 |
 |---|---|
 | 한식·부대찌개 | [대성한식맛집](https://www.diningcode.com/profile.php?rid=fDbRc9bIyPoz) · 1인 메뉴 기준, 저녁 영업은 매장 확인 권장 |
+| 육회비빔밥 | [우미식육식당](https://www.diningcode.com/profile.php?rid=W2BdVjGCyAFG) · [우미아파트 상가 위치와 메뉴](https://eatrank.co.kr/매장/우미식육식당) · 영업시간에 방문 후기의 주문 마감 시각을 반영했습니다. |
+| 생고기 | [등대식육식당 두 가지 주문량과 가격](https://www.diningcode.com/profile.php?rid=DhmpCPfe2u47) · [목포문화관광 휴무일](https://kid.mokpo.go.kr/tour/food_100/food_100_list?idx=80160&mode=view) · [토요일 휴식 시간](https://www.ktriptips.com/kor/food/3561407) |
 | 갈비탕 | [삼성식육식당](https://www.diningcode.com/profile.php?rid=3KX8XLaSsVR1) · [삼성아파트 상가 위치](https://epicure.co.kr/detail?shopId=6168) · 포장과 매장 식사 마감이 다릅니다. |
 | 닭꼬치 | [금호분식](https://diningtalk.co.kr/s/7fclwimblr) · [하당금호타운 2차 상가 위치](https://ijip.app/s/f7ab5f4s) · 닭꼬치는 직접 먹어 본 추천 메뉴입니다. |
 | 김밥 | [무지개김밥](https://open.114.ai.kr/s/kkfgnjrwg2wm) · [상호와 주소](https://diningtalk.co.kr/s/gter1dvpoc) · 어묵, 게맛살 등 속재료는 주문 전 확인해 주세요. |
@@ -56,7 +58,7 @@
 - 해산물이 주재료인 메뉴와 해물 육수로 표시된 메뉴를 제외했습니다. 같은 식당에서 해산물을 다룰 수 있습니다. 양념, 육수, 고명, 반찬까지 매장에 확인하지는 않았습니다.
 - 각 집에서 추천하는 메뉴를 기준으로 분류합니다. 킹콩부대찌개 전남도청점은 부대찌개에만 표시됩니다. 비조리 1인분 가격은 매장 식사 가격과 구분했습니다. 중식에서 간짜장집도 볼 수 있고, 간짜장을 누르면 해당 메뉴와 가격이 먼저 나옵니다.
 - `스마트인재개발원`, `목포 중식`, `목포 냉면`, `하당`, `포장`, `땅쓰`, `소레기`, `신한천냉면`으로도 찾을 수 있습니다. 땅스부대찌개는 픽업 후 직접 끓이는 3인분 가격입니다.
-- **영업 중만**은 한국 시각과 수록된 영업시간표를 대조합니다. 확인한 휴식 시간과 주문 마감을 반영하고 시간 정보가 없는 식당과 미확인 요일을 제외합니다. 식사 시간이 출처마다 다르면 점심 시간대를 우선 반영했습니다. 대성한식맛집은 공개 시간표를 따랐고, 저녁 영업과 휴무일은 방문 전 확인을 권합니다. 매월 첫째·셋째 일요일인 전남도청점 휴무를 반영합니다. 공휴일과 임시 휴무, 조기 품절은 별도로 확인해 주세요.
+- **영업 중만**은 한국 시각과 수록된 영업시간표를 대조합니다. 확인한 휴식 시간과 주문 마감을 반영하고 시간 정보가 없는 식당과 미확인 요일을 제외합니다. 식사 시간이 출처마다 다르면 점심 시간대를 우선 반영했습니다. 대성한식맛집은 공개 시간표를 따랐고, 저녁 영업과 휴무일은 방문 전 확인을 권합니다. 킹콩부대찌개 전남도청점과 등대식육식당은 매월 첫째·셋째 일요일 휴무를 반영합니다. 등대식육식당은 시간표가 출처마다 달라 주말 휴식 시간과 생고기 주문 가능 여부를 전화로 확인하는 게 좋습니다. 공휴일과 임시 휴무, 조기 품절은 별도로 확인해 주세요.
 - [직접 촬영한 사진과 AI 메뉴 예시 제작 기록](assets/food/IMAGES.md)를 확인할 수 있습니다. 직접 촬영 표시가 없는 기본 이미지는 AI 예시이며 실제 음식과 다를 수 있습니다.
 
 ## 수정과 배포 준비
