@@ -7,6 +7,8 @@ OpenAI 내장 이미지 생성 도구(image_gen)로 만든 메뉴 예시입니�
 | [food-a.webp](food-a.webp) | 등심카츠 | 간짜장 | 돈코츠라멘 | 쫄면 |
 | [food-b.webp](food-b.webp) | 물냉면 | 부대찌개 | 옛날돈까스 | 달걀프라이 간짜장 |
 | [food-c.webp](food-c.webp) | 매운돈코츠라멘 | 쫄면과 돈까스 | 부대찌개 | 물냉면 |
+| [food-d.webp](food-d.webp) | 픽업용 부대찌개 밀키트 | 비빔냉면 | 물칡냉면 | 치즈와 피망을 넣은 돈까스 |
+| [food-e.webp](food-e.webp) | 간짜장과 소스 | 탕수육 | 소스를 부은 간짜장 | 돈까스와 쫄면 |
 
 [첫 화면 부대찌개](budae.webp)는 한 장의 가로 사진입니다. 로고와 작은 메뉴 아이콘은 직접 작성한 SVG입니다.
 
@@ -54,4 +56,28 @@ Top left: Korean restaurant Japanese spicy tonkotsu ramen in a wide dark navy bo
 Top right: Traditional Korean bunsik 쫄면, close-up of spicy chewy round jjolmyeon noodles already tossed in delicious deep red glossy spicy sweet sauce, topped with sesame seeds, lightly blanched soybean sprouts and fresh thinly julienned vegetables (carrots, cucumbers, lettuce), a small serving of crispy breaded pork cutlet on a separate plate blurred in background. Focus on red glistening noodles. In a Korean casual eatery, sunlit formica table.
 Bottom left: Homemade Korean budae-jjigae in a broad silver pan, top-down composition on a pale wood table with blurred rice bowl at edge. Generously filled, simmering fiery red-orange broth, thick slices of various sausages and luncheon meats, kimchi, spring onion cut on a slant and a bit of tofu, nest of curly ramyun noodles in the center, streaks of melted golden cheese. Realistic inviting lunch.
 Bottom right: Close view of ice cold Korean 물냉면 naengmyeon. Stainless steel bowl on a sunny table, clear icy pale broth, dark fine buckwheat noodles wound together, matchstick-sized cucumber strips, thin sliced white radish, half a boiled egg and a small dab of red pepper seasoning, ice crystals in broth. Very refreshing in vivid summer side-light, slight depth of field. No seafood, no fish, no sashimi.
+```
+
+### food-d.webp
+
+```text
+Use case: photorealistic-natural
+Asset type: one 2-by-2 editorial food photography contact sheet for a Korean food journal website, full bleed landscape 3:2 canvas, highest resolution (2400x1600 if possible).
+Composition: exactly 4 different horizontal rectangular photographs as four identical sized quadrants, hard seams at exact center vertically and horizontally. No padding, no borders, no white gaps, no lettering, no type anywhere. EACH is a separate rich and enticing, authentic Korean restaurant food photograph with unique camera angle & light, food large in frame, focused on the central ingredients, dish stretching to frame edges, slightly cropped. Natural messiness, light catching the handsome texture of the ingredients. Varied real lived-in Korean tabletops and ceramic tableware as described. The four adjacent evenly sized PHOTOGRAPHS must meet edge to edge without any gutter. Absolutely no seafood or fish cakes anywhere. No humans or hands; no text, no logos, no cutouts, no watermarks, not 3D.
+Top left: A Korean takeout meal kit for budae jjigae on a honey oak kitchen counter. Three individual crystal clear sealed transparent pouches, artfully spread out overlapping, one contains sliced pink sausages and rectangles of luncheon ham, one holds spring onions, beans and tofu, another holds spicy red broth; a single square block of uncooked instant noodles is visible. Clean, tempting, close overhead crop. No branding or labels.
+Top right: Closeup angled from above a shiny brushed steel bowl of spicy Korean bibim naengmyeon. Fine dark thin cold noodles covered in thick luscious scarlet red sauce, finished off with three slices of pale brown boiled beef, julienned cucumber, radish, half a hard-boiled egg and scattered sesame seeds, elegant warm sunlight.
+Bottom left: Looking down at glistening Korean mul chik naengmyeon, a small swirl of very thin chestnut dark brown arrowroot cold noodles partly submerged in translucent icy light honey-coloured beef broth with ice crystals, topped with pickled radish, crisp julienned cucumber, and one half hard-boiled egg. A few vivid red chili seasoning flakes on top. Stainless steel bowl reflecting a blue-grey table. Cool, refreshing, generous proportions.
+Bottom right: On an ivory oval plate, large golden crispy panko pork cheese cutlet already sliced into thick strips at a humble Korean retro restaurant, smothered with glossy dark chestnut demi-glace gravy and showing a very appetizing cross-section of soft melted mozzarella cheese and small bits of diced green peppers. Shredded cabbage with creamy pink dressing at the back, steaming white rice. Low angle macro of crispy crumb and cheese.
+```
+
+### food-e.webp
+
+```text
+Use case: photorealistic-natural
+Asset type: one 2-by-2 editorial food photography contact sheet for a Korean food journal website, full bleed landscape 3:2 canvas, highest resolution (2400x1600 if possible).
+Composition: exactly 4 different horizontal rectangular photographs as four identical sized quadrants, hard seams at exact center vertically and horizontally. No padding, no borders, no white gaps, no lettering, no type anywhere. EACH is a separate rich and enticing, authentic Korean restaurant food photograph with unique camera angle & light, food large in frame, focused on the central ingredients, dish stretching to frame edges, slightly cropped. Natural messiness, light catching the handsome texture of the ingredients. Varied real lived-in Korean tabletops and ceramic tableware as described. The four adjacent evenly sized PHOTOGRAPHS must meet edge to edge without any gutter. Absolutely no seafood or fish cakes anywhere. No humans or hands; no text, no logos, no cutouts, no watermarks, not 3D.
+Top left: High angle editorial photo in a modest old Korean Chinese restaurant. Gan-jjajang noodles as two bowls side by side on a warm yellow wood tabletop. A large off-white bowl of slightly wavy freshly cooked yellow wheat noodles with a few thin matchsticks of cucumber on the left, and almost as large a round bowl filled with an appetizing chunky glossy near-black fried black bean paste sauce, diced onion and pork on the right. Put both at the same height in the center, with just a glimpse of yellow pickled radish at the back.
+Top right: Tangsu-yuk, old-school Korean Chinese sweet and sour pork. Enticing heap of irregular crispy golden elongated battered boneless pork strips drizzled with glossy translucent amber-red sweet and sour sauce, black wood ear mushrooms, slices of carrot, cucumber, onions, on a classic red patterned white oval plate. Oblique close shot from a low angle. Retro Korean diner table.
+Bottom left: Extreme close overhead view of a white bowl with a red geometric rim, filled with freshly cooked springy yellow wheat noodles mostly covered in a shiny dark black-brown ganjjajang sauce freshly stir-fried with many chunky diced onions and little morsels of pork. Some noodles at one side. Small garnish of fresh matchstick cucumber. A plate of yellow pickled radishes blurred in the far upper corner on a pale speckled table.
+Bottom right: Three quarter angle on a generous Korean pork cutlet dinner. White plate with large thin breaded crispy fried pork loin cutlet, glossy brown demi-glace sauce across the center, small rounded mound of white rice, shredded cabbage, and small side portion of spicy red Korean chewy jjolmyeon noodles with julienned cucumber next to the cutlet. Bright natural window light. Show delicious golden panko texture and a crispy edge.
 ```

@@ -4,7 +4,7 @@ const $ = selector => document.querySelector(selector);
 const page = $("#restaurants");
 const modal = $("#dialog");
 const storageKey = "hankki-muan-v1";
-const defaultPhotos = {"부대찌개":"b1", "돈까스":"a0", "간짜장":"a1", "라멘":"a2", "쫄면":"a3", "냉면":"b0"};
+const defaultPhotos = {"부대찌개":"b1", "돈까스":"a0", "중식":"e1", "간짜장":"a1", "라멘":"a2", "쫄면":"a3", "냉면":"b0"};
 const defaults = {title:$("#book-name").textContent, intro:$("#intro").textContent, personal:false};
 const state = { menu: "", area: "", saved: false, open: false, query: "", personal: false };
 const initial = () => ({version:1, added:[], favorites:[], hidden:[], notes:{}, photos:{}, profile:{...defaults}});
@@ -14,6 +14,10 @@ const normalize = value => value.normalize("NFC").toLowerCase().replace(/돈가�
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const scrollToList = () => page.scrollIntoView({behavior:reducedMotion() ? "instant" : "smooth"});
 const isCustom = place => place.id.startsWith("my-");
+const city = p => p.area === "목포" ? "목포시" : "무안군";
+const mapArea = p => p.area === "목포" ? city(p) : city(p)+" "+p.area;
+const addressOf = p => isCustom(p) || !p.address ? p.address : city(p)+" "+p.address;
+const locationLabel = p => [p.area, p.neighborhood, p.pickup && "픽업"].filter(Boolean).join(" · ");
 const allPlaces = () => [...book.added, ...PLACES];
 const getPlace = id => allPlaces().find(p => p.id === id);
 const makeId = () => "my-"+(crypto.randomUUID?.() || Array.from(crypto.getRandomValues(new Uint32Array(4)),n => n.toString(36)).join("-"));
@@ -34,7 +38,7 @@ function notice(message) {
   noticeTimer = setTimeout(() => { bar.hidden = true; }, 2800);
 }
 
-// Rebuild imported objects field by field. Only our six categories and embedded JPEG/WebP images are accepted.
+// Rebuild imported objects field by field. Only known categories and embedded JPEG/WebP images are accepted.
 function validatedBook(value) {
   const valid = condition => { if (!condition) throw new Error("수첩 파일의 형식이 맞지 않아요."); };
   const field = (v, max) => {
@@ -112,11 +116,26 @@ function koreaTime(date = new Date()) {
 }
 
 function inHours(place, now) {
-  return !!place.days?.includes(now.day) && place.slots.some(([start,end]) => now.hhmm >= start && now.hhmm < end);
+  const slots = place.slotsByDay?.[now.day] ?? place.slots;
+  return !!place.days?.includes(now.day) && slots.some(([start,end]) => now.hhmm >= start && now.hhmm < end);
 }
 
 function searchWords(text) {
-  return text.split(/[\s·,]+/).map(normalize).filter(Boolean);
+  return text.split(/[\s·,]+/).map(normalize).filter(Boolean).flatMap(word => {
+    const term = word.replace(/중국집|중화요리|중식당/g, "중식");
+    const area = ["목포시","목포","남악","무안군","무안"].find(a => term.startsWith(a) && MENU.includes(term.slice(a.length)));
+    return area ? [area,term.slice(area.length)] : [term];
+  });
+}
+
+// A side dish in a price list doesn't make the restaurant a specialist.
+function categories(place) {
+  const kinds = place.specialties ?? [place.items[0][0]];
+  return kinds.includes("간짜장") && !kinds.includes("중식") ? ["중식", ...kinds] : kinds;
+}
+
+function matchingItems(place) {
+  return place.items.filter(([kind]) => !state.menu || kind === state.menu || (state.menu === "중식" && kind === "간짜장"));
 }
 
 function results(now = koreaTime()) {
@@ -126,26 +145,32 @@ function results(now = koreaTime()) {
     if (state.personal && !mine(p)) return false;
     if (state.area && state.area !== p.area) return false;
     if (state.open && !inHours(p, now)) return false;
-    if (state.menu && !p.items.some(([kind]) => kind === state.menu)) return false;
-    const items = p.items.filter(([kind]) => !state.menu || kind === state.menu);
-    const keywords = normalize([p.name,"무안군",p.area,p.alias,p.address,...items.flat(),book.notes[p.id]].join(" "));
-    return words.every(word => keywords.includes(word));
+    const kinds = categories(p);
+    if (state.menu && !kinds.includes(state.menu)) return false;
+    const searchable = [p.name, p.mapName, city(p), p.area, p.neighborhood, p.alias, p.address,
+      ...kinds, ...matchingItems(p).flat(), book.notes[p.id]];
+    const keywords = normalize(searchable.join(" "));
+    return words.every(word => {
+      if (word === "목포" || word === "목포시") return p.area === "목포";
+      if (word === "무안" || word === "무안군") return p.area !== "목포";
+      if (MENU.includes(word)) return kinds.includes(word);
+      return keywords.includes(word);
+    });
   });
 }
 
 function featuredItem(place) {
   const words = searchWords(state.query);
-  const items = place.items.filter(([kind]) => !state.menu || kind === state.menu);
+  const items = matchingItems(place);
   if (!items.length) return place.items[0];
-  const score = ([kind,label]) => words.filter(word => normalize(label+" "+kind).includes(word)).length;
+  const score = ([kind,label]) => words.filter(word => word !== "중식" && normalize(label+" "+kind).includes(word)).length;
   return items.reduce((best,item) => score(item) > score(best) ? item : best);
 }
 
 function picture(place) {
   const custom = book.photos[place.id];
-  let photo = place.photo;
-  const featured = featuredItem(place);
-  if (featured && featured[0] !== place.items[0][0]) photo = defaultPhotos[featured[0]];
+  const [kind,dish] = featuredItem(place);
+  const photo = place.photosByDish?.[dish] || place.photosByKind?.[kind] || place.photo;
   if (custom) return '<img class="picture own" alt="" src="'+custom+'">';
   return '<span class="picture sheet-'+photo[0]+' q'+photo[1]+'" aria-hidden="true"></span>';
 }
@@ -156,14 +181,13 @@ function likeButton(place) {
 }
 
 function card(place) {
-  const [kind,dish,price] = featuredItem(place);
+  const [,dish,price] = featuredItem(place);
   const note = book.notes[place.id];
   const extra = place.items.length - 1;
-  const line = note || (kind === place.items[0][0] ? place.intro : "") ||
-    (isCustom(place) ? place.address || "내가 추가한 맛집" : "함께 고를 수 있는 메뉴  ·  "+place.items.filter(([k]) => k !== kind).map(([,name]) => name).join(", "));
+  const line = note || place.intro || place.address || "내가 추가한 맛집";
   return `<li class="card">
     <div class="photo">${picture(place)}
-      <span class="place-label">${icon("pin")}${place.area}</span>
+      <span class="place-label">${icon("pin")}${locationLabel(place)}</span>
       ${isCustom(place) || book.photos[place.id] ? '<span class="personal">'+(book.photos[place.id] ? "내 사진" : "직접 추가")+'</span>' : ""}
     </div>
     <div class="card-copy">
@@ -180,15 +204,35 @@ function resetFilters(keepList = false) {
   $("#query").value = "";
 }
 
+// Share only public category and district choices. Free text and personal data stay local.
+function readListLink() {
+  const params = new URLSearchParams(location.search);
+  if (MENU.includes(params.get("menu"))) state.menu = params.get("menu");
+  if (DISTRICTS.includes(params.get("area"))) state.area = params.get("area");
+  if (state.area || state.menu) state.personal = false;
+}
+
+function syncListLink() {
+  if (!["http:","https:"].includes(location.protocol)) return;
+  const url = new URL(location.href);
+  for (const key of ["area","menu"]) {
+    if (state[key]) url.searchParams.set(key, state[key]);
+    else url.searchParams.delete(key);
+  }
+  if (!state.area && !state.menu && url.hash === "#restaurants") url.hash = "";
+  if (url.href !== location.href) history.replaceState(history.state, "", url);
+}
+
 function render() {
   const {title,intro} = book.profile;
   $("#book-name").textContent = title;
   $(".logo").classList.toggle("custom-title",title !== defaults.title);
   $("#home").setAttribute("aria-label",title+" 홈");
-  document.title = title+" — 남악·무안 맛집";
+  document.title = title+" — 남악·무안·목포 맛집";
   $("#intro").textContent = intro;
   const regions = DISTRICTS.filter(area => allPlaces().some(place => place.area === area && !book.hidden.includes(place.id)));
   if (!regions.includes(state.area)) state.area = "";
+  syncListLink();
   if ($("#area").dataset.areas !== regions.join("|")) {
     $("#area").innerHTML = '<option value="">지역 전체</option>'+options(regions);
     $("#area").dataset.areas = regions.join("|");
@@ -284,14 +328,14 @@ function showPlace(id, random = false) {
   const e = escapeText;
   const own = isCustom(place);
   const note = book.notes[id];
-  const address = place.address ? (own ? place.address : "무안군 "+place.address) : "";
-  const search = encodeURIComponent("무안군 "+place.area+" "+place.name);
+  const address = addressOf(place);
+  const search = encodeURIComponent(mapArea(place)+" "+(place.mapName || place.name));
   const naver = "https://map.naver.com/p/search/"+search;
   const source = "https://www.diningcode.com/profile.php?rid="+place.source;
   const selected = featuredItem(place);
   const items = [selected,...place.items.filter(item => item !== selected)].map(([,label,value]) =>
     `<li><span>${e(label)}</span><b>${money(value)}</b></li>`).join("");
-  const location = `<div class="info-line">${icon("pin")}<span>${e(address || "무안군 "+place.area)}</span>${address ? '<button type="button" data-action="copy" class="copy" aria-label="주소 복사">'+icon("copy")+'</button>':""}</div>`;
+  const location = `<div class="info-line">${icon("pin")}<span>${e(address || mapArea(place))}</span>${address ? '<button type="button" data-action="copy" class="copy" aria-label="주소 복사">'+icon("copy")+'</button>':""}</div>`;
   const canDrawAgain = random && results().length > 1;
   showDialog(`
     <div class="detail-wrap" data-id="${id}">
@@ -301,7 +345,7 @@ function showPlace(id, random = false) {
       </div>
       <div class="panel">
         <div class="detail-title">
-          <div><span class="category">${place.area} · ${[...new Set(place.items.map(i=>i[0]))].join(" · ")}</span>
+          <div><span class="category">${locationLabel(place)} · ${categories(place).join(" · ")}</span>
             <h2 id="dialog-heading">${e(place.name)}</h2>
           </div>${likeButton(place)}
         </div>
@@ -548,7 +592,7 @@ async function importBook(input) {
 
 async function copyAddress(id) {
   const p = getPlace(id);
-  const address = isCustom(p) ? p.address : "무안군 "+p.address;
+  const address = addressOf(p);
   try {
     await navigator.clipboard.writeText(address);
     notice("주소를 복사했어요.");
@@ -634,6 +678,7 @@ modal.addEventListener("change", event => {
 });
 
 function setup() {
+  readListLink();
   document.querySelectorAll("[data-icon]").forEach(node => { node.outerHTML = icon(node.dataset.icon); });
   $("#categories").innerHTML = ["", ...MENU].map(menu =>
     `<button type="button" class="chip" data-menu="${menu}">${menu ? foodIcon(menu) : icon("grid")}${menu || "전체"}</button>`).join("");

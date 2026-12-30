@@ -1,7 +1,7 @@
 @font-face{font-family:Pretendard;src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:Han;src:url('assets/fonts/BlackHanSans.woff2') format('woff2');font-display:swap}
 @font-face{font-family:Han;src:url('assets/fonts/BlackHanSansLatin.woff2') format('woff2');unicode-range:U+0000-00FF;font-display:swap}
-@font-face{font-family:Gaegu;src:url('assets/fonts/Gaegu.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Gaegu;src:url('assets/fonts/Gaegu.woff2?v=2') format('woff2');font-weight:700;font-display:swap}
 
 :root {
   color-scheme: light;
@@ -135,6 +135,8 @@ h2 {font-weight:810;line-height:1.25;letter-spacing:-.045em;font-size:27px}
 .sheet-a {background-image:url('assets/food/food-a.webp')}
 .sheet-b {background-image:url('assets/food/food-b.webp')}
 .sheet-c {background-image:url('assets/food/food-c.webp')}
+.sheet-d {background-image:url('assets/food/food-d.webp')}
+.sheet-e {background-image:url('assets/food/food-e.webp')}
 .q1,.q3 {--x:99%}
 .q0,.q1 {--y:5%}
 .q2,.q3 {--y:95%}
@@ -270,7 +272,7 @@ dialog .notice {position:sticky;bottom:18px;margin:0 auto;transform:none;left:au
   .search input {font-size:16px}
   .eyebrow {font-size:22px}
   .pick {font-size:21px;right:22px;bottom:22px}
-  .menu-bar {gap:7px;margin:22px 0 28px}
+  .menu-bar {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:22px 0 28px}
   .chip,.chip:first-child {padding:0 11px;gap:4px;font-size:14px;height:42px}
   .chip .food-icon {width:25px;height:25px}
   .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -294,10 +296,7 @@ dialog .notice {position:sticky;bottom:18px;margin:0 auto;transform:none;left:au
   .search button {width:40px;height:40px}
   .search input {padding-left:14px}
   .pick {display:none}
-  .menu-bar {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-  .chip,.chip:first-child {padding:0 3px}
-  .chip:first-child {grid-row:span 2;height:100%;border-radius:15px;flex-direction:column}
-  .chip {height:40px}
+  .chip,.chip:first-child {padding:0 3px;height:40px}
   .card-copy {padding-top:11px}
   .card .line {margin-top:4px}
   .card .like {width:36px;height:36px;top:10px;right:10px}
@@ -327,8 +326,7 @@ dialog .notice {position:sticky;bottom:18px;margin:0 auto;transform:none;left:au
   .menu-bar {margin:20px 0 24px;gap:7px}
   .chip,.chip:first-child {border-radius:14px;font-size:14px;gap:3px}
   .chip .food-icon {width:24px;height:24px}
-  .chip:first-child .icon {width:23px;height:23px}
-  .chip {height:44px}
+  .chip,.chip:first-child {height:44px}
   h2 {font-size:21px}
   .tools {font-size:13px;gap:10px}
   .tools .icon {height:15px;width:15px}
@@ -361,7 +359,7 @@ dialog .notice {position:sticky;bottom:18px;margin:0 auto;transform:none;left:au
   .cover-copy {padding-inline:17px}
   .list-head h2 {font-size:19px}
   .chip .food-icon {width:22px;height:22px}
-  .menu-bar {grid-template-columns:.73fr 1.18fr 1fr 1fr;gap:5px}
+  .menu-bar {grid-template-columns:.92fr 1.2fr .96fr .92fr;gap:5px}
   .tools {gap:6px}
   .tools .i-pin {display:none}
   .dropdown select {padding-left:0}
@@ -371,7 +369,8 @@ dialog .notice {position:sticky;bottom:18px;margin:0 auto;transform:none;left:au
   .logo {font-size:22px;gap:4px}
   .logo img {width:30px;height:30px}
   .intro {font-size:13px}
-  .chip {font-size:13px}
+  .chip {font-size:13px;gap:2px}
+  .chip .food-icon {width:19px;height:19px}
   .list-head {flex-wrap:wrap}
   .tools {font-size:12px}
   .item {gap:5px}
