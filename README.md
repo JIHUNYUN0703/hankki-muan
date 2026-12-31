@@ -27,7 +27,7 @@
 
 ## 식당을 고른 기준
 
-직접 추천한 남악 9곳, 목포 15곳, 무안 삼향읍 1곳까지 모두 25곳을 담았습니다. 2026년 12월 30일 기준으로 공개 메뉴와 후기를 참고했습니다. 가격을 확인하지 못한 메뉴는 가격을 비워 뒀습니다.
+직접 추천한 남악 9곳, 목포 15곳, 무안 삼향읍 1곳까지 모두 25곳을 담았습니다. 2026년 12월 31일 기준으로 공개 메뉴와 후기를 참고했습니다. 가격을 확인하지 못한 메뉴는 상세 화면에 ‘가격 확인’으로 표시합니다.
 
 대성한식맛집은 광고나 홍보 부탁 없이 제가 좋아서 자주 가는 단골집입니다. 가게 상세 화면에서 직접 찍은 사진 13장을 넘겨 보세요. 길라멘도 직접 찍은 사진 1장을 실었습니다. 사진을 누르면 크게 볼 수 있고, 휴대폰에서는 좌우로 밀고 키보드에서는 방향키를 눌러 넘길 수 있습니다.
 
@@ -44,7 +44,7 @@
 | 육회비빔밥 | [우미식육식당](https://www.diningcode.com/profile.php?rid=W2BdVjGCyAFG) · [우미아파트 상가 위치와 메뉴](https://eatrank.co.kr/매장/우미식육식당) · 영업시간에 방문 후기의 주문 마감 시각을 반영했습니다. |
 | 생고기 | [등대식육식당 두 가지 주문량과 가격](https://www.diningcode.com/profile.php?rid=DhmpCPfe2u47) · [목포문화관광 휴무일](https://kid.mokpo.go.kr/tour/food_100/food_100_list?idx=80160&mode=view) · [토요일 휴식 시간](https://www.ktriptips.com/kor/food/3561407) |
 | 갈비탕 | [삼성식육식당](https://www.diningcode.com/profile.php?rid=3KX8XLaSsVR1) · [네이버지도에서 삼성아파트 정문 상가 찾아가는 길](https://map.naver.com/p/entry/place/1825031614) · 포장과 매장 식사 마감이 다릅니다. |
-| 닭꼬치 | [금호분식](https://diningtalk.co.kr/s/7fclwimblr) · [하당금호타운 2차 상가 위치](https://ijip.app/s/f7ab5f4s) · 닭꼬치는 직접 먹어 본 추천 메뉴입니다. |
+| 닭꼬치·분식 | [금호분식](https://diningtalk.co.kr/s/7fclwimblr) · [하당금호타운 2차 상가 위치](https://ijip.app/s/f7ab5f4s) · [2026년 8월 11일 메뉴판과 방문 후기](https://blog.naver.com/PostView.naver?blogId=ejhiphap&logNo=224375516885)에서 가격과 수량을 확인했습니다. 직접 추천한 닭꼬치와 글에 나온 피카츄돈까스, 콜팝은 가격이 적혀 있지 않습니다. |
 | 돈까스·쫄면 | [솔분식](https://jihunyun0703.github.io/hankki-muan/?place=sol) · 가성비도 좋고, 학창 시절 추억이 담긴 집이에요. [메뉴와 영업시간](https://www.diningcode.com/profile.php?rid=byRgHbf3Gwkg)을 참고했습니다. |
 | 김밥 | [무지개김밥](https://open.114.ai.kr/s/kkfgnjrwg2wm) · [상호와 주소](https://diningtalk.co.kr/s/gter1dvpoc) · 어묵, 게맛살 등 속재료는 주문 전 확인해 주세요. |
 | 부대찌개 | [킹콩부대찌개 전남도청점](https://www.diningcode.com/profile.php?rid=0S9oM5GyFHE8) · [지점 주소](https://diningtalk.co.kr/s/z75z9qndoc), [땅스부대찌개 남악점](https://www.diningcode.com/profile.php?rid=40LMGk9yFPWo) · [오리지널 방문 포장가](https://tsbudae.com/brand/?c=55&gbn=viewok&gp=1&ix=2&s=) |
