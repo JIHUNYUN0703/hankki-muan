@@ -43,7 +43,7 @@
 | 한식·부대찌개 | [대성한식맛집](https://www.diningcode.com/profile.php?rid=fDbRc9bIyPoz) · 1인 메뉴 기준, 저녁 영업은 매장 확인 권장 |
 | 육회비빔밥 | [우미식육식당](https://www.diningcode.com/profile.php?rid=W2BdVjGCyAFG) · [우미아파트 상가 위치와 메뉴](https://eatrank.co.kr/매장/우미식육식당) · 영업시간에 방문 후기의 주문 마감 시각을 반영했습니다. |
 | 생고기 | [등대식육식당 두 가지 주문량과 가격](https://www.diningcode.com/profile.php?rid=DhmpCPfe2u47) · [목포문화관광 휴무일](https://kid.mokpo.go.kr/tour/food_100/food_100_list?idx=80160&mode=view) · [토요일 휴식 시간](https://www.ktriptips.com/kor/food/3561407) |
-| 갈비탕 | [삼성식육식당](https://www.diningcode.com/profile.php?rid=3KX8XLaSsVR1) · [삼성아파트 상가 위치](https://epicure.co.kr/detail?shopId=6168) · 포장과 매장 식사 마감이 다릅니다. |
+| 갈비탕 | [삼성식육식당](https://www.diningcode.com/profile.php?rid=3KX8XLaSsVR1) · [네이버지도에서 삼성아파트 정문 상가 찾아가는 길](https://map.naver.com/p/entry/place/1825031614) · 포장과 매장 식사 마감이 다릅니다. |
 | 닭꼬치 | [금호분식](https://diningtalk.co.kr/s/7fclwimblr) · [하당금호타운 2차 상가 위치](https://ijip.app/s/f7ab5f4s) · 닭꼬치는 직접 먹어 본 추천 메뉴입니다. |
 | 돈까스·쫄면 | [솔분식](https://jihunyun0703.github.io/hankki-muan/?place=sol) · 가성비도 좋고, 학창 시절 추억이 담긴 집이에요. [메뉴와 영업시간](https://www.diningcode.com/profile.php?rid=byRgHbf3Gwkg)을 참고했습니다. |
 | 김밥 | [무지개김밥](https://open.114.ai.kr/s/kkfgnjrwg2wm) · [상호와 주소](https://diningtalk.co.kr/s/gter1dvpoc) · 어묵, 게맛살 등 속재료는 주문 전 확인해 주세요. |
