@@ -51,7 +51,9 @@ function validatedBook(value) {
   const out = initial();
   if (value.profile) {
     out.profile.title = field(value.profile.title,8) || defaults.title;
-    out.profile.intro = field(value.profile.intro,50) || defaults.intro;
+    // 이전 수첩에 자동 저장된 기본 문구만 새 소개로 바꾼다.
+    const intro = field(value.profile.intro,50);
+    if (intro && intro !== "해산물은 빼고, 직접 고른 맛집만 모았어요.") out.profile.intro = intro;
     out.profile.personal = value.profile.personal === true;
   }
   for (const entry of value.added) {

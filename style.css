@@ -490,7 +490,7 @@ dialog .notice {position:sticky;bottom:18px;margin:0 auto;transform:none;left:au
 .eyebrow:focus-visible {outline-color:var(--sun)}
 .logo.custom-title {min-width:0;font:850 29px/1.2 var(--font);letter-spacing:-.055em}
 .logo.custom-title span {transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cover-copy .intro {max-width:430px;text-wrap:pretty}
+.cover-copy .intro {max-width:430px;white-space:pre-line;text-wrap:pretty}
 #profile-form .text-btn {margin-top:10px}
 @media(max-width:720px) {
   .logo.custom-title {font-size:24px}

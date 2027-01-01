@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffdf9">
-  <meta name="description" content="남악·무안·목포에서 직접 고른 부대찌개, 한식, 갈비탕, 육개장, 육회비빔밥, 생고기, 돈까스, 김밥, 닭꼬치, 라멘, 중식, 간짜장, 냉면, 칼국수, 콩국수 맛집과 추천 메뉴를 담은 한끼수첩.">
+  <meta name="description" content="남악·무안·목포에서 직접 가보고 맛있게 먹은 집만 담았습니다. 광고나 협찬 없이 오직 제 입맛 기준입니다. 부대찌개부터 간짜장까지 가게별 추천 메뉴와 가격을 확인해 보세요.">
   <title>한끼수첩 — 남악·무안·목포 맛집</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjA1MzJkIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNC44Ij4KICAgIDxwYXRoIGQ9Ik0xNiAyMWM4LTYtNi05IDMtMTVNMzAgMjBjOS02LTctMTAgMy0xN000NCAyMWM4LTYtNi05IDMtMTUiLz4KICA8L2c+CiAgPGcgZmlsbD0iI2YwNTMyZCI+CiAgICA8cGF0aCBkPSJNNiAyNWg1MmMyLjUgMCA0IDEuNSAzLjQgNC4yQzU4IDQ2LjMgNDcuOSA1NS41IDMyIDU1LjVTNiA0Ni4zIDIuNiAyOS4yQzIgMjYuNSAzLjUgMjUgNiAyNVoiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSI1NSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiLz4KICA8L2c+CiAgPGcgZmlsbD0iI2ZmZmRmNyI+PGNpcmNsZSBjeD0iMjAuNyIgY3k9IjM1IiByPSIyLjciLz48Y2lyY2xlIGN4PSI0My4zIiBjeT0iMzUiIHI9IjIuNyIvPjwvZz4KICA8cGF0aCBkPSJNMjYuMiAzOC40cTUuOCA4IDExLjYgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZGY3IiBzdHJva2Utd2lkdGg9IjMuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==" type="image/svg+xml">
   <style>
@@ -500,7 +500,7 @@ dialog .notice {position:sticky;bottom:18px;margin:0 auto;transform:none;left:au
 .eyebrow:focus-visible {outline-color:var(--sun)}
 .logo.custom-title {min-width:0;font:850 29px/1.2 var(--font);letter-spacing:-.055em}
 .logo.custom-title span {transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cover-copy .intro {max-width:430px;text-wrap:pretty}
+.cover-copy .intro {max-width:430px;white-space:pre-line;text-wrap:pretty}
 #profile-form .text-btn {margin-top:10px}
 @media(max-width:720px) {
   .logo.custom-title {font-size:24px}
@@ -573,7 +573,8 @@ dialog .notice {position:sticky;bottom:18px;margin:0 auto;transform:none;left:au
       <div class="cover-copy">
         <button type="button" id="customize" class="eyebrow" aria-label="남악·무안·목포 맛집 노트 꾸미기" title="수첩 이름과 소개 바꾸기"><i data-icon="pin"></i> 남악 · 무안 · 목포 맛집 노트 <i data-icon="edit"></i></button>
         <h1 id="cover-title">오늘 뭐 먹지?<svg class="rays" aria-hidden="true" viewBox="0 0 54 52"><path d="M7 23 16 3M20 30l24-16M28 43l22 2"/></svg></h1>
-        <p class="intro" id="intro">해산물은 빼고, 직접 고른 맛집만 모았어요.</p>
+        <p class="intro" id="intro">해산물은 빼고, 직접 가서 먹어본 맛집만!
+광고·협찬 없이 제 입맛대로 골랐어요.</p>
         <form class="search" id="search" role="search">
           <input type="search" aria-label="가게, 메뉴, 동네 검색" id="query" placeholder="가게 이름, 메뉴, 동네로 검색" maxlength="60" autocomplete="off">
           <button type="button" id="clear" aria-label="검색어 지우기" hidden><i data-icon="close"></i></button>
@@ -607,7 +608,7 @@ dialog .notice {position:sticky;bottom:18px;margin:0 auto;transform:none;left:au
   <footer class="wrap footer">
     <div>
       <p>해산물이 주재료인 메뉴는 뺐어요. 육수와 양념은 주문 전에 확인해 주세요.</p>
-      <p>2026. 12. 31. 마지막 업데이트 · 가격과 영업시간은 달라질 수 있어요. ‘직접 촬영’은 실제 방문 사진이에요. 그 외 기본 이미지는 AI로 만든 메뉴 예시예요.</p>
+      <p>2027. 1. 1. 마지막 업데이트 · 가격과 영업시간은 달라질 수 있어요. ‘직접 촬영’은 실제 방문 사진이에요. 그 외 기본 이미지는 AI로 만든 메뉴 예시예요.</p>
     </div>
     <button class="manage" type="button" id="manage"><i data-icon="settings"></i> 수첩 관리</button>
   </footer>
@@ -1021,7 +1022,9 @@ function validatedBook(value) {
   const out = initial();
   if (value.profile) {
     out.profile.title = field(value.profile.title,8) || defaults.title;
-    out.profile.intro = field(value.profile.intro,50) || defaults.intro;
+    // 이전 수첩에 자동 저장된 기본 문구만 새 소개로 바꾼다.
+    const intro = field(value.profile.intro,50);
+    if (intro && intro !== "해산물은 빼고, 직접 고른 맛집만 모았어요.") out.profile.intro = intro;
     out.profile.personal = value.profile.personal === true;
   }
   for (const entry of value.added) {
